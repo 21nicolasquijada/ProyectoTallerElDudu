@@ -1,0 +1,43 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{% block title %}Panel — {{ SITE_NAME }}{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/favicon-32.png' %}" sizes="32x32" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+</head>
+<body class="min-h-screen bg-shop-black font-sans text-shop-offwhite">
+  {% if user.is_authenticated %}
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-shop-black-soft">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="{% url 'dashboard:producto_list' %}" class="flex items-center gap-2">
+        <img src="{% static 'img/logo.jpg' %}" alt="{{ SITE_NAME }}" class="h-9 w-auto rounded" />
+        <span class="font-display text-sm font-semibold uppercase tracking-wide text-shop-gold">Panel</span>
+      </a>
+      <form method="post" action="{% url 'dashboard:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="font-display text-xs font-semibold uppercase tracking-wide text-shop-offwhite/60 hover:text-shop-red-bright">
+          Salir ({{ user.username }})
+        </button>
+      </form>
+    </div>
+  </header>
+  {% endif %}
+
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+    {% if messages %}
+      <div class="mb-6 space-y-2">
+        {% for message in messages %}
+          <div class="rounded-md border border-shop-gold/30 bg-shop-black-soft px-4 py-3 text-sm">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

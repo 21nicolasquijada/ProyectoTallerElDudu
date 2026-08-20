@@ -1,0 +1,34 @@
+{% load static %}
+<header class="sticky top-0 z-40 border-b border-white/10 bg-shop-black/95 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6" aria-label="Principal">
+    <a href="{% url 'core:home' %}" class="flex items-center gap-2">
+      <img src="{% static 'img/logo.jpg' %}" alt="Taller El Dudu" class="h-12 w-auto rounded sm:h-14" />
+    </a>
+
+    <div class="hidden items-center gap-8 sm:flex">
+      <a href="{% url 'core:home' %}#inicio" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Inicio</a>
+      <a href="{% url 'catalog:list' %}" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Catálogo</a>
+      <a href="{% url 'core:home' %}#contacto" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Contacto</a>
+      <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary !px-4 !py-2 !text-xs">WhatsApp</a>
+    </div>
+
+    <button
+      type="button"
+      class="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-shop-offwhite sm:hidden"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      onclick="document.getElementById('menu-movil').classList.toggle('hidden'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'false')"
+    >
+      <span class="sr-only">Abrir menú</span>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+
+  <div id="menu-movil" class="hidden border-t border-white/10 px-4 pb-4 sm:hidden">
+    <a href="{% url 'core:home' %}#inicio" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Inicio</a>
+    <a href="{% url 'catalog:list' %}" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Catálogo</a>
+    <a href="{% url 'core:home' %}#contacto" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Contacto</a>
+  </div>
+</header>

@@ -1,0 +1,29 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% load static %}
+
+{% block title %}Ingresar al panel — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-sm">
+  <div class="mb-8 text-center">
+    <img src="{% static 'img/logo.jpg' %}" alt="{{ SITE_NAME }}" class="mx-auto h-16 w-auto rounded" />
+    <h1 class="mt-4 font-display text-xl font-bold uppercase tracking-wide text-white">Panel de administración</h1>
+  </div>
+
+  <form method="post" class="card space-y-5 p-6">
+    {% csrf_token %}
+    <div>
+      <label for="{{ form.username.id_for_label }}" class="field-label">Usuario</label>
+      <input type="text" name="{{ form.username.html_name }}" id="{{ form.username.id_for_label }}" class="field-input" autocomplete="username" autofocus required />
+    </div>
+    <div>
+      <label for="{{ form.password.id_for_label }}" class="field-label">Contraseña</label>
+      <input type="password" name="{{ form.password.html_name }}" id="{{ form.password.id_for_label }}" class="field-input" autocomplete="current-password" required />
+    </div>
+    {% if form.non_field_errors %}
+      <p class="text-sm text-shop-red-bright">{{ form.non_field_errors.0 }}</p>
+    {% endif %}
+    <button type="submit" class="btn-primary w-full">Ingresar</button>
+  </form>
+</div>
+{% endblock %}

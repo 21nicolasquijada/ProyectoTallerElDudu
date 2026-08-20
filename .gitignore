@@ -1,0 +1,10 @@
+.claude/
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.env
+media/*
+!media/.gitkeep
+staticfiles/
+bin/tailwindcss.exe
