@@ -59,7 +59,7 @@
       <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-white">Nuestros servicios</h2>
       <p class="mt-2 text-sm text-shop-offwhite/70">Todo lo que tu vehículo necesita, en un solo lugar.</p>
     </div>
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {% for servicio in SERVICIOS %}
       {% if servicio.imagen %}
       <button
@@ -125,6 +125,21 @@
         </div>
       </dialog>
       {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+  <div class="card grid overflow-hidden md:grid-cols-2">
+    <div class="h-56 bg-shop-black bg-cover bg-center md:h-full" style="background-image:url('{% static 'img/equipo.jpg' %}')"></div>
+    <div class="p-8">
+      <h2 class="font-display text-xl font-bold uppercase tracking-wide text-white">Sobre nosotros</h2>
+      <p class="mt-3 text-sm leading-relaxed text-shop-offwhite/70">
+        Somos un equipo de {{ BUSINESS.ciudad }} apasionado por los autos y comprometido con la
+        seguridad de cada cliente. Detrás de {{ SITE_NAME }} hay gente de confianza, con
+        asesoría honesta y trabajo bien hecho.
+      </p>
+      <a href="{% url 'core:nosotros' %}" class="btn-secondary mt-6">Conócenos</a>
     </div>
   </div>
 </section>

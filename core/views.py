@@ -26,6 +26,10 @@ class TalleresView(TemplateView):
     template_name = "core/talleres.html"
 
 
+class NosotrosView(TemplateView):
+    template_name = "core/nosotros.html"
+
+
 class RobotsTxtView(TemplateView):
     template_name = "core/robots.txt"
     content_type = "text/plain"
