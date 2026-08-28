@@ -1,20 +1,22 @@
 {% load static %}
-<header class="sticky top-0 z-40 border-b border-white/10 bg-shop-black/95 backdrop-blur">
+<header data-site-header class="sticky top-0 z-40 border-b border-white/10 bg-shop-black/95 backdrop-blur transition-shadow duration-300">
   <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6" aria-label="Principal">
     <a href="{% url 'core:home' %}" class="flex items-center gap-2">
-      <img src="{% static 'img/logo.jpg' %}" alt="Taller El Dudu" class="h-12 w-auto rounded sm:h-14" />
+      <img src="{% static 'img/logo.jpg' %}" alt="Taller El Dudu" class="h-12 w-auto rounded transition-all duration-300 sm:h-14" data-site-logo />
     </a>
 
-    <div class="hidden items-center gap-8 sm:flex">
+    <div class="hidden items-center gap-6 lg:flex xl:gap-8">
       <a href="{% url 'core:home' %}#inicio" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Inicio</a>
       <a href="{% url 'catalog:list' %}" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Catálogo</a>
-      <a href="{% url 'core:home' %}#contacto" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Contacto</a>
-      <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary !px-4 !py-2 !text-xs">WhatsApp</a>
+      <a href="{% url 'core:servicios' %}" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Servicios</a>
+      <a href="{% url 'core:talleres' %}" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Talleres</a>
+      <a href="{% url 'core:home' %}#mapa" class="font-display text-sm font-medium uppercase tracking-wide text-shop-offwhite/80 transition hover:text-shop-gold">Ubicación</a>
+      <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary !px-4 !py-2 !text-xs !bg-[#25D366] hover:!bg-[#1EBE57] !text-white">WhatsApp</a>
     </div>
 
     <button
       type="button"
-      class="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-shop-offwhite sm:hidden"
+      class="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-shop-offwhite lg:hidden"
       aria-expanded="false"
       aria-controls="menu-movil"
       onclick="document.getElementById('menu-movil').classList.toggle('hidden'); this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'false')"
@@ -26,9 +28,12 @@
     </button>
   </nav>
 
-  <div id="menu-movil" class="hidden border-t border-white/10 px-4 pb-4 sm:hidden">
+  <div id="menu-movil" class="hidden border-t border-white/10 px-4 pb-4 lg:hidden">
     <a href="{% url 'core:home' %}#inicio" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Inicio</a>
     <a href="{% url 'catalog:list' %}" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Catálogo</a>
-    <a href="{% url 'core:home' %}#contacto" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Contacto</a>
+    <a href="{% url 'core:servicios' %}" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Servicios</a>
+    <a href="{% url 'core:talleres' %}" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Talleres</a>
+    <a href="{% url 'core:home' %}#mapa" class="block py-2 font-display text-sm uppercase tracking-wide text-shop-offwhite/80">Ubicación</a>
+    <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary mt-3 w-full !text-xs !bg-[#25D366] hover:!bg-[#1EBE57] !text-white">WhatsApp</a>
   </div>
 </header>

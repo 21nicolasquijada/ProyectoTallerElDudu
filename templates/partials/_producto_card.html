@@ -5,7 +5,9 @@
 
     <div class="absolute left-3 top-3 flex flex-col gap-1.5">
       <span class="rounded-full bg-shop-black/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-shop-offwhite backdrop-blur">{{ producto.get_tipo_display }}</span>
-      {% if producto.destacado %}
+      {% if producto.en_oferta %}
+        <span class="rounded-full bg-shop-red px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Oferta -{{ producto.descuento_pct }}%</span>
+      {% elif producto.destacado %}
         <span class="rounded-full bg-shop-gold px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-shop-black">Destacado</span>
       {% endif %}
     </div>
@@ -17,6 +19,13 @@
   <div class="p-4">
     <h3 class="font-display text-base font-semibold text-white">{{ producto.nombre }}</h3>
     <p class="text-sm text-shop-offwhite/60">{{ producto.marca }} · {{ producto.medida }}</p>
-    <p class="mt-2 font-display text-lg font-bold text-shop-red-bright">{{ producto.precio|clp }}</p>
+    {% if producto.en_oferta %}
+      <p class="mt-2 flex items-baseline gap-2">
+        <span class="font-display text-lg font-bold text-shop-red-bright">{{ producto.precio_oferta|clp }}</span>
+        <span class="text-sm text-shop-offwhite/40 line-through">{{ producto.precio|clp }}</span>
+      </p>
+    {% else %}
+      <p class="mt-2 font-display text-lg font-bold text-shop-red-bright">{{ producto.precio|clp }}</p>
+    {% endif %}
   </div>
 </a>

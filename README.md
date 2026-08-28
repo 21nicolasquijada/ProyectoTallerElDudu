@@ -35,7 +35,18 @@ Usuario inicial creado automáticamente:
 
 ### Datos de ejemplo
 
-Se cargaron 4 productos de muestra (2 neumáticos, 2 llantas) con fotos placeholder para poder probar el catálogo. Hay que **borrarlos o reemplazarlos** desde el panel antes de publicar el sitio con productos reales.
+Para simular el catálogo en producción hay un comando que crea neumáticos y
+llantas falsos, con imágenes placeholder generadas (no hace falta subir fotos):
+
+```powershell
+python manage.py seed_catalog            # crea ~22 productos demo
+python manage.py seed_catalog --clear     # los borra y los vuelve a crear
+python manage.py seed_catalog --clear --only-clear   # solo los borra
+```
+
+Todos los productos demo quedan marcados con `[DEMO]` en la descripción. Hay que
+**borrarlos** (con el comando de arriba o desde el panel) antes de publicar el
+sitio con productos reales.
 
 ## Estilos (Tailwind CSS)
 

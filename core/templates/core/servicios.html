@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Nuestros servicios — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Conocé en detalle los servicios de {{ SITE_NAME }} en {{ BUSINESS.ciudad }}: alineación 3D, vulcanización, balanceo, frenos, simulador de chasis y más.{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-white/10 bg-shop-red" data-anim="page-header">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 text-center">
+    <h1 class="font-display text-3xl font-bold uppercase tracking-wide text-white">Nuestros servicios</h1>
+    <p class="mt-3 text-sm text-shop-offwhite/90">Todo el detalle de lo que hacemos por tu vehículo.</p>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6" data-anim="servicios-detalle">
+  <div class="grid gap-6 sm:grid-cols-2">
+    {% for servicio in SERVICIOS %}
+    <div id="{{ servicio.slug }}" class="card overflow-hidden">
+      {% if servicio.imagen %}
+      <div class="aspect-[16/9] w-full overflow-hidden bg-shop-black">
+        <img src="{% static servicio.imagen %}" alt="{{ servicio.nombre }}" class="h-full w-full object-cover" loading="lazy" />
+      </div>
+      {% endif %}
+      <div class="p-6">
+        <div class="flex items-center gap-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-shop-gold/10 text-shop-gold">
+            {{ servicio.icono|safe }}
+          </span>
+          <h2 class="font-display text-base font-semibold uppercase tracking-wide text-white">{{ servicio.nombre }}</h2>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-shop-offwhite/70">{{ servicio.descripcion_larga }}</p>
+
+        {% if servicio.detalles %}
+        <h3 class="mt-5 font-display text-xs font-semibold uppercase tracking-wide text-shop-gold">Incluye</h3>
+        <ul class="mt-2 grid grid-cols-1 gap-x-4 gap-y-1.5 text-sm text-shop-offwhite/70 sm:grid-cols-2">
+          {% for detalle in servicio.detalles %}
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-shop-gold"></span>
+            {{ detalle }}
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-10 text-center">
+    <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Consultar por WhatsApp</a>
+  </div>
+</section>
+{% endblock %}

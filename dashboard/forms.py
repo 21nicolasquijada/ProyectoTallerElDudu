@@ -14,7 +14,9 @@ class ProductoForm(forms.ModelForm):
             "marca",
             "medida",
             "precio",
-            "stock",
+            "precio_oferta",
+            "stock_bodega1",
+            "stock_bodega2",
             "descripcion",
             "imagen",
             "destacado",
@@ -26,7 +28,9 @@ class ProductoForm(forms.ModelForm):
             "marca": forms.TextInput(attrs={"class": "field-input", "placeholder": "Ej: Bridgestone"}),
             "medida": forms.TextInput(attrs={"class": "field-input", "placeholder": "Ej: 195/65 R15"}),
             "precio": forms.NumberInput(attrs={"class": "field-input", "placeholder": "Ej: 65000", "min": 0}),
-            "stock": forms.NumberInput(attrs={"class": "field-input", "min": 0}),
+            "precio_oferta": forms.NumberInput(attrs={"class": "field-input", "placeholder": "Dejar vacío = sin oferta", "min": 0}),
+            "stock_bodega1": forms.NumberInput(attrs={"class": "field-input", "min": 0, "placeholder": "0"}),
+            "stock_bodega2": forms.NumberInput(attrs={"class": "field-input", "min": 0, "placeholder": "0"}),
             "descripcion": forms.Textarea(attrs={"class": "field-input", "rows": 4}),
             "imagen": forms.ClearableFileInput(
                 attrs={
@@ -42,6 +46,17 @@ class ProductoForm(forms.ModelForm):
                 attrs={"class": "h-5 w-5 rounded border-white/20 text-shop-red focus:ring-shop-gold"}
             ),
         }
+
+    def clean(self):
+        cleaned = super().clean()
+        precio = cleaned.get("precio")
+        precio_oferta = cleaned.get("precio_oferta")
+        if precio_oferta and precio and precio_oferta >= precio:
+            self.add_error(
+                "precio_oferta",
+                "El precio de oferta tiene que ser menor al precio normal.",
+            )
+        return cleaned
 
     def clean_imagen(self):
         imagen = self.cleaned_data.get("imagen")

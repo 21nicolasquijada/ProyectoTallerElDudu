@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{% static 'css/main.css' %}" />
 </head>
-<body class="min-h-screen bg-shop-black font-sans text-shop-offwhite">
+<body class="min-h-screen overflow-x-hidden bg-shop-black font-sans text-shop-offwhite">
   {% if user.is_authenticated %}
   <header class="sticky top-0 z-40 border-b border-white/10 bg-shop-black-soft">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">

@@ -18,4 +18,5 @@ urlpatterns = [
         name="producto_toggle_activo",
     ),
     path("productos/<int:pk>/eliminar/", views.ProductoDeleteView.as_view(), name="producto_delete"),
+    path("productos/<int:pk>/ofertar/", views.ProductoOfertarView.as_view(), name="producto_ofertar"),
 ]

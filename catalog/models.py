@@ -23,7 +23,31 @@ class Producto(models.Model):
         help_text="Ej: 195/65 R15 (neumático) · 17x7 ET40 5x114.3 (llanta)",
     )
     precio = models.PositiveIntegerField(help_text="Precio en CLP, sin decimales")
-    stock = models.PositiveIntegerField(default=0)
+    precio_oferta = models.PositiveIntegerField(
+        "Precio de oferta",
+        null=True,
+        blank=True,
+        help_text=(
+            "Precio rebajado en CLP. Si se completa y es menor al precio normal, el "
+            'producto aparece en oferta en el sitio y en la sección "Ofertas" del inicio.'
+        ),
+    )
+    stock_bodega1 = models.PositiveIntegerField(
+        "Stock en bodega 1",
+        default=0,
+        help_text="Unidades disponibles en la bodega 1 (uso interno, no se muestra en la web).",
+    )
+    stock_bodega2 = models.PositiveIntegerField(
+        "Stock en bodega 2",
+        default=0,
+        help_text="Unidades disponibles en la bodega 2 (uso interno, no se muestra en la web).",
+    )
+    stock = models.PositiveIntegerField(
+        "Stock total",
+        default=0,
+        editable=False,
+        help_text="Suma de las dos bodegas. Se calcula solo al guardar.",
+    )
     descripcion = models.TextField(blank=True)
     imagen = models.ImageField(upload_to="productos/%Y/%m/")
     destacado = models.BooleanField(
@@ -45,6 +69,7 @@ class Producto(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = self._generate_unique_slug()
+        self.stock = (self.stock_bodega1 or 0) + (self.stock_bodega2 or 0)
         if self.imagen:
             self._compress_imagen()
         super().save(*args, **kwargs)
@@ -84,3 +109,19 @@ class Producto(models.Model):
     @property
     def en_stock(self):
         return self.stock > 0
+
+    @property
+    def en_oferta(self):
+        return self.precio_oferta is not None and 0 < self.precio_oferta < self.precio
+
+    @property
+    def precio_actual(self):
+        """Precio que se cobra: el de oferta si corresponde, si no el normal."""
+        return self.precio_oferta if self.en_oferta else self.precio
+
+    @property
+    def descuento_pct(self):
+        """Porcentaje de descuento redondeado, o 0 si no está en oferta."""
+        if not self.en_oferta:
+            return 0
+        return round((self.precio - self.precio_oferta) / self.precio * 100)

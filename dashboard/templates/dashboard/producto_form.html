@@ -41,11 +41,39 @@
       {% for error in form.precio.errors %}<p class="mt-1 text-sm text-shop-red-bright">{{ error }}</p>{% endfor %}
     </div>
     <div>
-      <label for="{{ form.stock.id_for_label }}" class="field-label">Stock</label>
-      {{ form.stock }}
-      {% for error in form.stock.errors %}<p class="mt-1 text-sm text-shop-red-bright">{{ error }}</p>{% endfor %}
+      <label for="{{ form.precio_oferta.id_for_label }}" class="field-label">Precio de oferta (CLP)</label>
+      {{ form.precio_oferta }}
+      <p class="mt-1 text-xs text-shop-offwhite/50">Vacío = sin oferta.</p>
+      {% for error in form.precio_oferta.errors %}<p class="mt-1 text-sm text-shop-red-bright">{{ error }}</p>{% endfor %}
     </div>
   </div>
+
+  <fieldset class="rounded-md border border-white/10 p-4">
+    <legend class="px-2 font-display text-xs font-semibold uppercase tracking-wide text-shop-gold">
+      Stock por bodega
+    </legend>
+    <p class="mb-3 text-xs text-shop-offwhite/50">
+      Uso interno. En la web solo se muestra si el producto tiene stock o no, nunca las cantidades por bodega.
+    </p>
+    <div class="grid gap-5 sm:grid-cols-3">
+      <div>
+        <label for="{{ form.stock_bodega1.id_for_label }}" class="field-label">Bodega 1</label>
+        {{ form.stock_bodega1 }}
+        {% for error in form.stock_bodega1.errors %}<p class="mt-1 text-sm text-shop-red-bright">{{ error }}</p>{% endfor %}
+      </div>
+      <div>
+        <label for="{{ form.stock_bodega2.id_for_label }}" class="field-label">Bodega 2</label>
+        {{ form.stock_bodega2 }}
+        {% for error in form.stock_bodega2.errors %}<p class="mt-1 text-sm text-shop-red-bright">{{ error }}</p>{% endfor %}
+      </div>
+      <div>
+        <span class="field-label">Total</span>
+        <p class="field-input bg-shop-black/40 text-shop-offwhite/60" id="stock-total">
+          {{ object.stock|default:"0" }}
+        </p>
+      </div>
+    </div>
+  </fieldset>
 
   <div>
     <label for="{{ form.descripcion.id_for_label }}" class="field-label">Descripción (opcional)</label>
@@ -85,5 +113,17 @@
       preview.classList.remove('hidden');
     }
   });
+
+  (function () {
+    const b1 = document.getElementById('{{ form.stock_bodega1.id_for_label }}');
+    const b2 = document.getElementById('{{ form.stock_bodega2.id_for_label }}');
+    const total = document.getElementById('stock-total');
+    function actualizarTotal() {
+      const n = (parseInt(b1.value, 10) || 0) + (parseInt(b2.value, 10) || 0);
+      total.textContent = n;
+    }
+    b1.addEventListener('input', actualizarTotal);
+    b2.addEventListener('input', actualizarTotal);
+  })();
 </script>
 {% endblock %}

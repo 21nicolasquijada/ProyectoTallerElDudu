@@ -41,6 +41,13 @@ BUSINESS = {
     "pais_codigo": "CL",
 }
 
+# Perfiles de redes sociales del negocio
+SOCIAL = {
+    "facebook_url": "https://www.facebook.com/p/Vulcanizacion-el-dudu-100067036423116/",
+    "instagram_url": "https://www.instagram.com/vulcanizacioneldudu/",
+    "instagram_handle": "vulcanizacioneldudu",
+}
+
 # Application definition
 
 INSTALLED_APPS = [

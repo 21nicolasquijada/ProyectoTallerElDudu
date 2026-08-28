@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.views import LoginView, LogoutView
+from django.db import models
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import View
@@ -44,6 +45,9 @@ class ProductoListView(StaffRequiredMixin, ListView):
         context["total_neumaticos"] = todos.filter(tipo=Producto.Tipo.NEUMATICO).count()
         context["total_llantas"] = todos.filter(tipo=Producto.Tipo.LLANTA).count()
         context["stock_bajo"] = todos.filter(stock__lte=3, activo=True).count()
+        context["total_ofertas"] = todos.filter(
+            precio_oferta__isnull=False, precio_oferta__lt=models.F("precio")
+        ).count()
         context["q_actual"] = self.request.GET.get("q", "")
         return context
 
@@ -91,4 +95,42 @@ class ProductoDeleteView(StaffRequiredMixin, View):
         nombre = producto.nombre
         producto.delete()
         messages.success(request, f'"{nombre}" fue eliminado permanentemente.')
+        return redirect("dashboard:producto_list")
+
+
+class ProductoOfertarView(StaffRequiredMixin, View):
+    """Quick 'put on offer' action from the product list: set (or clear) precio_oferta
+    without opening the full edit form."""
+
+    def post(self, request, pk):
+        producto = get_object_or_404(Producto, pk=pk)
+        raw = (request.POST.get("precio_oferta") or "").strip().replace(".", "")
+
+        if not raw:
+            producto.precio_oferta = None
+            producto.save(update_fields=["precio_oferta", "actualizado"])
+            messages.success(request, f'Se quitó la oferta de "{producto.nombre}".')
+            return redirect("dashboard:producto_list")
+
+        try:
+            precio_oferta = int(raw)
+        except ValueError:
+            messages.error(request, "El precio de oferta tiene que ser un número.")
+            return redirect("dashboard:producto_list")
+
+        if precio_oferta <= 0 or precio_oferta >= producto.precio:
+            messages.error(
+                request,
+                f'La oferta de "{producto.nombre}" tiene que ser menor al precio normal '
+                f"({producto.precio:,}".replace(",", ".") + " CLP).",
+            )
+            return redirect("dashboard:producto_list")
+
+        producto.precio_oferta = precio_oferta
+        producto.save(update_fields=["precio_oferta", "actualizado"])
+        messages.success(
+            request,
+            f'"{producto.nombre}" quedó en oferta a ${precio_oferta:,}'.replace(",", ".")
+            + f" ({producto.descuento_pct}% off).",
+        )
         return redirect("dashboard:producto_list")
