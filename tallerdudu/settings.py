@@ -48,6 +48,19 @@ SOCIAL = {
     "instagram_handle": "vulcanizacioneldudu",
 }
 
+# Aviso por WhatsApp al taller cuando entra una cita nueva (ver core/notifications.py).
+# Proveedor: CallMeBot (gratis). El WhatsApp del taller debe activarlo una vez y
+# poner la API key que devuelve en WHATSAPP_NOTIFY_CALLMEBOT_APIKEY (.env).
+WHATSAPP_NOTIFY = {
+    "enabled": env.bool("WHATSAPP_NOTIFY_ENABLED", default=False),
+    "provider": env("WHATSAPP_NOTIFY_PROVIDER", default="callmebot"),
+    # Número que recibe el aviso. Por defecto, el WhatsApp del negocio.
+    "callmebot_phone": env(
+        "WHATSAPP_NOTIFY_CALLMEBOT_PHONE", default=BUSINESS["telefono_whatsapp"]
+    ),
+    "callmebot_apikey": env("WHATSAPP_NOTIFY_CALLMEBOT_APIKEY", default=""),
+}
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -61,7 +74,6 @@ INSTALLED_APPS = [
     "django.contrib.sitemaps",
     "django_cleanup.apps.CleanupConfig",
     "core",
-    "catalog",
     "dashboard",
 ]
 
@@ -139,7 +151,7 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 # Mobile uploads from phone cameras can be large; allow up to 10MB and let
-# ProductoForm reject anything bigger with a friendly Spanish error.
+# OfertaForm reject anything bigger with a friendly Spanish error.
 DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
 
@@ -147,8 +159,22 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Auth / custom dashboard (no django.contrib.admin in this project)
 LOGIN_URL = "dashboard:login"
-LOGIN_REDIRECT_URL = "dashboard:producto_list"
+LOGIN_REDIRECT_URL = "dashboard:oferta_list"
 LOGOUT_REDIRECT_URL = "dashboard:login"
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"simple": {"format": "[{asctime}] {levelname} {name}: {message}", "style": "{"}},
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "simple"},
+    },
+    "root": {"handlers": ["console"], "level": "WARNING"},
+    "loggers": {
+        # Avisos de citas / WhatsApp y demás logs propios.
+        "core": {"handlers": ["console"], "level": "INFO", "propagate": False},
+    },
+}
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

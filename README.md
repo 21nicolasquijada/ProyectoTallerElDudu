@@ -4,9 +4,8 @@ Sitio Django para el taller de neumáticos y llantas "Taller El Dudu" (Viña del
 
 ## Estructura
 
-- `core/` — home, layout base, SEO técnico (sitemap, robots.txt, JSON-LD).
-- `catalog/` — catálogo público de productos (neumáticos y llantas).
-- `dashboard/` — panel propio en `/panel/` para cargar/editar productos (no usa el admin de Django).
+- `core/` — home, servicios, ubicación, nosotros, agendar hora, modelos `Oferta` y `Cita`, SEO técnico (sitemap, robots.txt, JSON-LD).
+- `dashboard/` — panel propio en `/panel/` para gestionar ofertas y citas (no usa el admin de Django).
 
 ## Requisitos
 
@@ -33,20 +32,45 @@ Usuario inicial creado automáticamente:
 
 **Importante:** cambiar esta contraseña apenas se entregue el sitio (`python manage.py changepassword dudu`), o crear un usuario nuevo con `python manage.py createsuperuser` y eliminar este.
 
-### Datos de ejemplo
+### Ofertas
 
-Para simular el catálogo en producción hay un comando que crea neumáticos y
-llantas falsos, con imágenes placeholder generadas (no hace falta subir fotos):
+El sitio no tiene catálogo: lo único dinámico son las **ofertas**. El cliente
+las carga a mano desde el panel (`/panel/ofertas/`) con foto, tipo
+(neumático/llanta), precio de oferta y, opcionalmente, precio normal y
+descripción. Aparecen en la sección "Ofertas" del inicio ordenadas por el campo
+`orden` (menor primero) y solo si están marcadas como visibles.
 
-```powershell
-python manage.py seed_catalog            # crea ~22 productos demo
-python manage.py seed_catalog --clear     # los borra y los vuelve a crear
-python manage.py seed_catalog --clear --only-clear   # solo los borra
-```
+### Agendar hora
 
-Todos los productos demo quedan marcados con `[DEMO]` en la descripción. Hay que
-**borrarlos** (con el comando de arriba o desde el panel) antes de publicar el
-sitio con productos reales.
+`/agendar/` deja al cliente pedir una hora (nombre, teléfono, servicio, fecha,
+bloque horario y descripción opcional). El formulario valida contra el horario
+de atención y no permite bloques ya tomados. Cada solicitud llega como
+`Cita` en estado *Pendiente*; el taller la ve, confirma o cancela desde
+`/panel/citas/` (con filtros y contadores) y avisa al cliente por teléfono o
+WhatsApp.
+
+El horario de atención vive en un solo lugar, `core/horario.py`
+(`HORARIO_SEMANA`): de ahí salen la tabla que se muestra en la web, los bloques
+del formulario y la validación. Cambiar los horarios reales ahí.
+
+**Aviso por WhatsApp al taller.** Al entrar una cita nueva, `core/notifications.py`
+manda un WhatsApp al número del taller con los datos de la reserva. Usa
+**CallMeBot** (gratis, sin cuenta). Para activarlo:
+
+1. Desde el WhatsApp del taller, enviar `I allow callmebot to send me messages`
+   al número `+34 644 51 95 23`. Responde con una API key.
+2. En `.env`:
+
+   ```
+   WHATSAPP_NOTIFY_ENABLED=True
+   WHATSAPP_NOTIFY_CALLMEBOT_APIKEY=<la API key que devolvió CallMeBot>
+   # opcional, si el aviso va a otro número distinto al del negocio:
+   WHATSAPP_NOTIFY_CALLMEBOT_PHONE=569XXXXXXXX
+   ```
+
+Mientras `WHATSAPP_NOTIFY_ENABLED=False`, cada cita solo deja en el log el mensaje
+que se enviaría. El envío corre en un hilo aparte y nunca bloquea ni rompe el
+guardado de la cita.
 
 ## Estilos (Tailwind CSS)
 
@@ -72,11 +96,11 @@ https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss
 1. Copiar `.env.example` a `.env` y completar `DJANGO_SECRET_KEY`, `ALLOWED_HOSTS`, `SITE_DOMAIN`, `SITE_SCHEME`.
 2. `python manage.py collectstatic`
 3. Reconstruir el CSS con `--minify` (arriba) **antes** de collectstatic.
-4. **Imágenes de productos (`/media/`):** Whitenoise sirve los archivos estáticos (CSS/JS/imágenes fijas) pero **no** sirve `/media/`. Según dónde se despliegue, hay que servir `/media/` desde el proxy (nginx, etc.) o migrar a un storage tipo S3 con `django-storages`. No dejar esto sin resolver en producción o las fotos de los productos no se van a ver.
+4. **Imágenes de ofertas (`/media/`):** Whitenoise sirve los archivos estáticos (CSS/JS/imágenes fijas) pero **no** sirve `/media/`. Según dónde se despliegue, hay que servir `/media/` desde el proxy (nginx, etc.) o migrar a un storage tipo S3 con `django-storages`. No dejar esto sin resolver en producción o las fotos de las ofertas no se van a ver.
 5. Confirmar que `DEBUG=False` en `.env`.
 
 ## SEO
 
 - `/sitemap.xml` y `/robots.txt` se generan dinámicamente (usan `SITE_DOMAIN`/`SITE_SCHEME` de `.env`).
 - El panel (`/panel/`) está bloqueado en `robots.txt` y no aparece en el sitemap.
-- Cada producto tiene JSON-LD tipo `Product`; el sitio completo tiene JSON-LD `LocalBusiness` con la dirección real.
+- El sitio tiene JSON-LD `LocalBusiness` (AutoPartsStore / TireShop) con la dirección real.

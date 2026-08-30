@@ -207,6 +207,7 @@
       if (title.closest('[data-hero-content]')) return;
       if (title.closest('[data-anim="page-header"]')) return;
       if (title.closest('[data-anim="producto"]')) return;
+      if (title.closest('[data-cotiza-content]')) return;
       const group = [title];
       const p = title.parentElement && title.parentElement.querySelector('p');
       if (p) group.push(p);
@@ -223,6 +224,18 @@
       scale: 0.96,
       stagger: 0.1,
     });
+
+    // Cotiza llantas y neumáticos: contenido entra desde la izquierda
+    const cotiza = $('[data-cotiza-content]');
+    if (cotiza) {
+      reveal($$(':scope > *', cotiza), {
+        trigger: '[data-anim="cotiza"]',
+        x: motion ? -32 : 0,
+        y: motion ? 0 : 12,
+        stagger: 0.08,
+        start: 'top 78%',
+      });
+    }
 
     // Servicios: mosaicos con giro 3D
     const servicioTiles = $$('#servicios [onclick*="showModal"]');
@@ -389,7 +402,7 @@
         const glow = document.createElement('div');
         glow.setAttribute('aria-hidden', 'true');
         glow.style.cssText =
-          'position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.18),transparent 55%);';
+          'position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 28% 18%,rgba(212,160,23,.10),transparent 55%);';
         pageHeader.prepend(glow);
         gsap.to(glow, {
           xPercent: 12,

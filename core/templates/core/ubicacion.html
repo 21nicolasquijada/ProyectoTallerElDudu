@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Ubicación y horarios — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Dónde encontrar a {{ SITE_NAME }}: {{ BUSINESS.direccion }}, {{ BUSINESS.ciudad }}, {{ BUSINESS.region }}. Horarios de atención y mapa.{% endblock %}
+{% block og_title %}Ubicación y horarios — {{ SITE_NAME }}{% endblock %}
+{% block og_description %}{{ BUSINESS.direccion }}, {{ BUSINESS.ciudad }}. Revisa los horarios de atención y cómo llegar.{% endblock %}
+
+{% block content %}
+<section class="border-b border-white/10 bg-shop-black-soft/40" data-anim="page-header">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 text-center">
+    <h1 class="font-display text-3xl font-bold uppercase tracking-wide text-white">Ubicación y horarios</h1>
+    <p class="mt-3 text-sm text-shop-offwhite/70">Estamos en {{ BUSINESS.ciudad }}. Acércate o escríbenos antes de venir.</p>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6" data-anim="ubicacion">
+  <div class="grid gap-10 md:grid-cols-2 md:items-start">
+    <div class="card overflow-hidden">
+      <div class="aspect-[16/10] w-full overflow-hidden bg-shop-black">
+        <img src="{% static 'img/talleres/taller-grande.jpeg' %}" alt="Fachada de {{ SITE_NAME }}" class="h-full w-full object-cover" loading="lazy" />
+      </div>
+    </div>
+
+    <div>
+      <h2 class="font-display text-sm font-semibold uppercase tracking-wide text-shop-gold">Dirección</h2>
+      <address class="mt-2 not-italic text-base leading-relaxed text-shop-offwhite/80">
+        {{ BUSINESS.direccion }}<br />
+        {{ BUSINESS.ciudad }}, {{ BUSINESS.region }}<br />
+        {{ BUSINESS.pais }}
+      </address>
+
+      <h2 class="mt-8 font-display text-sm font-semibold uppercase tracking-wide text-shop-gold">Horario de atención</h2>
+      <dl class="mt-2 divide-y divide-white/10 text-sm text-shop-offwhite/80">
+        {% for dia, horas in HORARIO %}
+        <div class="flex justify-between gap-4 py-2">
+          <dt>{{ dia }}</dt>
+          <dd class="text-shop-offwhite/70">{{ horas }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Escríbenos por WhatsApp</a>
+        <a href="https://www.google.com/maps?q={{ BUSINESS.direccion|urlencode }},{{ BUSINESS.ciudad|urlencode }},{{ BUSINESS.pais|urlencode }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Cómo llegar</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-12 card overflow-hidden">
+    <iframe
+      title="Mapa de {{ SITE_NAME }}"
+      class="h-80 w-full"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q={{ BUSINESS.direccion|urlencode }},{{ BUSINESS.ciudad|urlencode }},{{ BUSINESS.pais|urlencode }}&t=k&z=18&output=embed">
+    </iframe>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Citas — Panel {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<h1 class="font-display text-2xl font-bold uppercase tracking-wide text-white">Citas</h1>
+
+<div class="mt-6 grid grid-cols-3 gap-3">
+  <div class="card p-4 text-center">
+    <p class="font-display text-2xl font-bold text-shop-gold">{{ total_pendientes }}</p>
+    <p class="text-xs uppercase tracking-wide text-shop-offwhite/50">Pendientes</p>
+  </div>
+  <div class="card p-4 text-center">
+    <p class="font-display text-2xl font-bold text-white">{{ total_hoy }}</p>
+    <p class="text-xs uppercase tracking-wide text-shop-offwhite/50">Confirmadas hoy</p>
+  </div>
+  <div class="card p-4 text-center">
+    <p class="font-display text-2xl font-bold text-white">{{ total_proximas }}</p>
+    <p class="text-xs uppercase tracking-wide text-shop-offwhite/50">Próximas</p>
+  </div>
+</div>
+
+<div class="mt-6 flex flex-wrap gap-2">
+  <a href="{% url 'dashboard:cita_list' %}" class="btn-secondary !px-3 !py-1.5 !text-xs {% if not estado_actual %}!border-shop-gold !text-shop-gold{% endif %}">Todas</a>
+  {% for value, text in estados %}
+    <a href="?estado={{ value }}" class="btn-secondary !px-3 !py-1.5 !text-xs {% if estado_actual == value %}!border-shop-gold !text-shop-gold{% endif %}">{{ text }}s</a>
+  {% endfor %}
+</div>
+
+{% if citas %}
+  <div class="mt-6 space-y-3 md:hidden">
+    {% for cita in citas %}
+      <div class="card p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-display text-sm font-semibold text-white">{{ cita.nombre }}</p>
+            <a href="tel:{{ cita.telefono }}" class="text-xs text-shop-gold">{{ cita.telefono }}</a>
+          </div>
+          <span class="shrink-0 rounded px-2 py-0.5 text-[10px] font-bold uppercase
+            {% if cita.estado == 'CONFIRMADA' %}bg-green-500/15 text-green-400
+            {% elif cita.estado == 'CANCELADA' %}bg-white/10 text-shop-offwhite/40
+            {% else %}bg-shop-gold/15 text-shop-gold{% endif %}">{{ cita.get_estado_display }}</span>
+        </div>
+        <p class="mt-2 text-sm text-white">{{ cita.cuando }}</p>
+        <p class="text-xs text-shop-offwhite/60">{{ cita.servicio }}</p>
+        {% if cita.descripcion %}<p class="mt-1 text-xs text-shop-offwhite/70">{{ cita.descripcion }}</p>{% endif %}
+        {% include "dashboard/_cita_acciones.html" with cita=cita %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-6 hidden overflow-x-auto md:block">
+    <table class="w-full border-collapse text-left text-sm">
+      <thead>
+        <tr class="border-b border-white/10 text-xs uppercase tracking-wide text-shop-offwhite/50">
+          <th class="py-3 pr-4">Cliente</th>
+          <th class="py-3 pr-4">Cuándo</th>
+          <th class="py-3 pr-4">Servicio</th>
+          <th class="py-3 pr-4">Estado</th>
+          <th class="py-3 pr-4">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cita in citas %}
+          <tr class="border-b border-white/5 align-top">
+            <td class="py-3 pr-4">
+              <p class="font-medium text-white">{{ cita.nombre }}</p>
+              <a href="tel:{{ cita.telefono }}" class="text-xs text-shop-gold">{{ cita.telefono }}</a>
+            </td>
+            <td class="py-3 pr-4 text-shop-offwhite/80">{{ cita.cuando }}</td>
+            <td class="py-3 pr-4 text-shop-offwhite/70">
+              {{ cita.servicio }}
+              {% if cita.descripcion %}<p class="mt-1 text-xs text-shop-offwhite/50">{{ cita.descripcion }}</p>{% endif %}
+            </td>
+            <td class="py-3 pr-4">
+              <span class="rounded px-2 py-0.5 text-[10px] font-bold uppercase
+                {% if cita.estado == 'CONFIRMADA' %}bg-green-500/15 text-green-400
+                {% elif cita.estado == 'CANCELADA' %}bg-white/10 text-shop-offwhite/40
+                {% else %}bg-shop-gold/15 text-shop-gold{% endif %}">{{ cita.get_estado_display }}</span>
+            </td>
+            <td class="py-3 pr-4">{% include "dashboard/_cita_acciones.html" with cita=cita %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+    <nav class="mt-8 flex justify-center gap-2" aria-label="Paginación">
+      {% if page_obj.has_previous %}
+        <a href="?{% if estado_actual %}estado={{ estado_actual }}&{% endif %}page={{ page_obj.previous_page_number }}" class="btn-secondary !px-4 !py-2 !text-xs">Anterior</a>
+      {% endif %}
+      <span class="flex items-center px-3 text-sm text-shop-offwhite/60">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?{% if estado_actual %}estado={{ estado_actual }}&{% endif %}page={{ page_obj.next_page_number }}" class="btn-secondary !px-4 !py-2 !text-xs">Siguiente</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <p class="mt-14 text-center text-shop-offwhite/60">No hay citas{% if estado_actual %} con ese estado{% endif %}.</p>
+{% endif %}
+{% endblock %}

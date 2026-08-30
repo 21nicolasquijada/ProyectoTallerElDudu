@@ -1,14 +1,14 @@
 from django.contrib import messages
 from django.contrib.auth.views import LoginView, LogoutView
-from django.db import models
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.utils import timezone
 from django.views import View
 from django.views.generic import CreateView, ListView, UpdateView
 
-from catalog.models import Producto
+from core.models import Cita, Oferta
 
-from .forms import ProductoForm
+from .forms import OfertaForm
 from .mixins import StaffRequiredMixin
 
 
@@ -25,112 +25,130 @@ class DashboardLogoutView(LogoutView):
     next_page = reverse_lazy("dashboard:login")
 
 
-class ProductoListView(StaffRequiredMixin, ListView):
-    model = Producto
-    template_name = "dashboard/producto_list.html"
-    context_object_name = "productos"
+class OfertaListView(StaffRequiredMixin, ListView):
+    model = Oferta
+    template_name = "dashboard/oferta_list.html"
+    context_object_name = "ofertas"
     paginate_by = 20
+    extra_context = {"seccion_panel": "ofertas"}
 
     def get_queryset(self):
-        qs = Producto.objects.all()
+        qs = Oferta.objects.all()
         q = self.request.GET.get("q")
         if q:
-            qs = qs.filter(nombre__icontains=q)
+            qs = qs.filter(titulo__icontains=q)
         return qs
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        todos = Producto.objects.all()
-        context["total_productos"] = todos.count()
-        context["total_neumaticos"] = todos.filter(tipo=Producto.Tipo.NEUMATICO).count()
-        context["total_llantas"] = todos.filter(tipo=Producto.Tipo.LLANTA).count()
-        context["stock_bajo"] = todos.filter(stock__lte=3, activo=True).count()
-        context["total_ofertas"] = todos.filter(
-            precio_oferta__isnull=False, precio_oferta__lt=models.F("precio")
-        ).count()
+        todas = Oferta.objects.all()
+        context["total_ofertas"] = todas.count()
+        context["total_activas"] = todas.filter(activa=True).count()
+        context["total_neumaticos"] = todas.filter(tipo=Oferta.Tipo.NEUMATICO).count()
+        context["total_llantas"] = todas.filter(tipo=Oferta.Tipo.LLANTA).count()
         context["q_actual"] = self.request.GET.get("q", "")
         return context
 
 
-class ProductoCreateView(StaffRequiredMixin, CreateView):
-    model = Producto
-    form_class = ProductoForm
-    template_name = "dashboard/producto_form.html"
-    success_url = reverse_lazy("dashboard:producto_list")
+class OfertaCreateView(StaffRequiredMixin, CreateView):
+    model = Oferta
+    form_class = OfertaForm
+    template_name = "dashboard/oferta_form.html"
+    success_url = reverse_lazy("dashboard:oferta_list")
+    extra_context = {"seccion_panel": "ofertas"}
 
     def form_valid(self, form):
-        messages.success(self.request, f'"{form.instance.nombre}" fue creado.')
+        messages.success(self.request, f'La oferta "{form.instance.titulo}" fue creada.')
         return super().form_valid(form)
 
 
-class ProductoUpdateView(StaffRequiredMixin, UpdateView):
-    model = Producto
-    form_class = ProductoForm
-    template_name = "dashboard/producto_form.html"
-    success_url = reverse_lazy("dashboard:producto_list")
+class OfertaUpdateView(StaffRequiredMixin, UpdateView):
+    model = Oferta
+    form_class = OfertaForm
+    template_name = "dashboard/oferta_form.html"
+    success_url = reverse_lazy("dashboard:oferta_list")
+    extra_context = {"seccion_panel": "ofertas"}
 
     def form_valid(self, form):
-        messages.success(self.request, f'"{form.instance.nombre}" fue actualizado.')
+        messages.success(self.request, f'La oferta "{form.instance.titulo}" fue actualizada.')
         return super().form_valid(form)
 
 
-class ProductoToggleActivoView(StaffRequiredMixin, View):
-    """Soft-delete: deactivate/reactivate a product with one tap, safer on mobile
-    than a hard-delete confirmation dialog."""
+class OfertaToggleActivaView(StaffRequiredMixin, View):
+    """Muestra u oculta una oferta del sitio con un solo toque, más seguro en
+    el celular que un diálogo de confirmación."""
 
     def post(self, request, pk):
-        producto = get_object_or_404(Producto, pk=pk)
-        producto.activo = not producto.activo
-        producto.save(update_fields=["activo"])
-        estado = "activado" if producto.activo else "desactivado"
-        messages.success(request, f'"{producto.nombre}" fue {estado}.')
-        return redirect("dashboard:producto_list")
+        oferta = get_object_or_404(Oferta, pk=pk)
+        oferta.activa = not oferta.activa
+        oferta.save(update_fields=["activa", "actualizada"])
+        estado = "visible" if oferta.activa else "oculta"
+        messages.success(request, f'La oferta "{oferta.titulo}" quedó {estado}.')
+        return redirect("dashboard:oferta_list")
 
 
-class ProductoDeleteView(StaffRequiredMixin, View):
-    """Permanent delete, kept as a secondary action behind an explicit confirm step."""
-
-    def post(self, request, pk):
-        producto = get_object_or_404(Producto, pk=pk)
-        nombre = producto.nombre
-        producto.delete()
-        messages.success(request, f'"{nombre}" fue eliminado permanentemente.')
-        return redirect("dashboard:producto_list")
-
-
-class ProductoOfertarView(StaffRequiredMixin, View):
-    """Quick 'put on offer' action from the product list: set (or clear) precio_oferta
-    without opening the full edit form."""
+class OfertaDeleteView(StaffRequiredMixin, View):
+    """Borrado permanente, detrás de un paso de confirmación explícito."""
 
     def post(self, request, pk):
-        producto = get_object_or_404(Producto, pk=pk)
-        raw = (request.POST.get("precio_oferta") or "").strip().replace(".", "")
+        oferta = get_object_or_404(Oferta, pk=pk)
+        titulo = oferta.titulo
+        oferta.delete()
+        messages.success(request, f'La oferta "{titulo}" fue eliminada permanentemente.')
+        return redirect("dashboard:oferta_list")
 
-        if not raw:
-            producto.precio_oferta = None
-            producto.save(update_fields=["precio_oferta", "actualizado"])
-            messages.success(request, f'Se quitó la oferta de "{producto.nombre}".')
-            return redirect("dashboard:producto_list")
 
-        try:
-            precio_oferta = int(raw)
-        except ValueError:
-            messages.error(request, "El precio de oferta tiene que ser un número.")
-            return redirect("dashboard:producto_list")
+class CitaListView(StaffRequiredMixin, ListView):
+    model = Cita
+    template_name = "dashboard/cita_list.html"
+    context_object_name = "citas"
+    paginate_by = 30
+    extra_context = {"seccion_panel": "citas"}
 
-        if precio_oferta <= 0 or precio_oferta >= producto.precio:
-            messages.error(
-                request,
-                f'La oferta de "{producto.nombre}" tiene que ser menor al precio normal '
-                f"({producto.precio:,}".replace(",", ".") + " CLP).",
-            )
-            return redirect("dashboard:producto_list")
+    def get_queryset(self):
+        qs = Cita.objects.all()
+        estado = self.request.GET.get("estado")
+        if estado in Cita.Estado.values:
+            qs = qs.filter(estado=estado)
+        return qs
 
-        producto.precio_oferta = precio_oferta
-        producto.save(update_fields=["precio_oferta", "actualizado"])
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        hoy = timezone.localdate()
+        todas = Cita.objects.all()
+        context["total_pendientes"] = todas.filter(estado=Cita.Estado.PENDIENTE).count()
+        context["total_hoy"] = todas.filter(
+            fecha=hoy, estado=Cita.Estado.CONFIRMADA
+        ).count()
+        context["total_proximas"] = todas.filter(
+            fecha__gte=hoy, estado=Cita.Estado.CONFIRMADA
+        ).count()
+        context["estado_actual"] = self.request.GET.get("estado", "")
+        context["estados"] = Cita.Estado.choices
+        return context
+
+
+class CitaEstadoView(StaffRequiredMixin, View):
+    """Confirma o cancela una cita desde el panel."""
+
+    def post(self, request, pk):
+        cita = get_object_or_404(Cita, pk=pk)
+        nuevo = request.POST.get("estado")
+        if nuevo not in Cita.Estado.values:
+            messages.error(request, "Estado inválido.")
+            return redirect("dashboard:cita_list")
+        cita.estado = nuevo
+        cita.save(update_fields=["estado"])
         messages.success(
-            request,
-            f'"{producto.nombre}" quedó en oferta a ${precio_oferta:,}'.replace(",", ".")
-            + f" ({producto.descuento_pct}% off).",
+            request, f"La cita de {cita.nombre} quedó como «{cita.get_estado_display()}»."
         )
-        return redirect("dashboard:producto_list")
+        return redirect("dashboard:cita_list")
+
+
+class CitaDeleteView(StaffRequiredMixin, View):
+    def post(self, request, pk):
+        cita = get_object_or_404(Cita, pk=pk)
+        nombre = cita.nombre
+        cita.delete()
+        messages.success(request, f"Se eliminó la cita de {nombre}.")
+        return redirect("dashboard:cita_list")

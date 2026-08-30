@@ -1,37 +1,41 @@
 from django import forms
 
-from catalog.models import Producto
+from core.models import Oferta
 
 MAX_IMAGE_SIZE_MB = 8
 
 
-class ProductoForm(forms.ModelForm):
+class OfertaForm(forms.ModelForm):
     class Meta:
-        model = Producto
+        model = Oferta
         fields = [
             "tipo",
-            "nombre",
-            "marca",
-            "medida",
-            "precio",
-            "precio_oferta",
-            "stock_bodega1",
-            "stock_bodega2",
+            "titulo",
+            "detalle",
             "descripcion",
+            "precio_normal",
+            "precio_oferta",
             "imagen",
-            "destacado",
-            "activo",
+            "orden",
+            "activa",
         ]
         widgets = {
             "tipo": forms.Select(attrs={"class": "field-input"}),
-            "nombre": forms.TextInput(attrs={"class": "field-input", "placeholder": "Ej: Neumático Aro 15"}),
-            "marca": forms.TextInput(attrs={"class": "field-input", "placeholder": "Ej: Bridgestone"}),
-            "medida": forms.TextInput(attrs={"class": "field-input", "placeholder": "Ej: 195/65 R15"}),
-            "precio": forms.NumberInput(attrs={"class": "field-input", "placeholder": "Ej: 65000", "min": 0}),
-            "precio_oferta": forms.NumberInput(attrs={"class": "field-input", "placeholder": "Dejar vacío = sin oferta", "min": 0}),
-            "stock_bodega1": forms.NumberInput(attrs={"class": "field-input", "min": 0, "placeholder": "0"}),
-            "stock_bodega2": forms.NumberInput(attrs={"class": "field-input", "min": 0, "placeholder": "0"}),
-            "descripcion": forms.Textarea(attrs={"class": "field-input", "rows": 4}),
+            "titulo": forms.TextInput(
+                attrs={"class": "field-input", "placeholder": "Ej: Neumático Michelin Primacy 4 195/65 R15"}
+            ),
+            "detalle": forms.TextInput(
+                attrs={"class": "field-input", "placeholder": "Ej: Michelin · 195/65 R15"}
+            ),
+            "descripcion": forms.Textarea(
+                attrs={"class": "field-input", "rows": 3, "placeholder": "Opcional"}
+            ),
+            "precio_normal": forms.NumberInput(
+                attrs={"class": "field-input", "placeholder": "Opcional — se muestra tachado", "min": 0}
+            ),
+            "precio_oferta": forms.NumberInput(
+                attrs={"class": "field-input", "placeholder": "Ej: 59990", "min": 0}
+            ),
             "imagen": forms.ClearableFileInput(
                 attrs={
                     "class": "field-input",
@@ -39,19 +43,17 @@ class ProductoForm(forms.ModelForm):
                     "capture": "environment",
                 }
             ),
-            "destacado": forms.CheckboxInput(
-                attrs={"class": "h-5 w-5 rounded border-white/20 text-shop-red focus:ring-shop-gold"}
-            ),
-            "activo": forms.CheckboxInput(
+            "orden": forms.NumberInput(attrs={"class": "field-input", "min": 0, "placeholder": "0"}),
+            "activa": forms.CheckboxInput(
                 attrs={"class": "h-5 w-5 rounded border-white/20 text-shop-red focus:ring-shop-gold"}
             ),
         }
 
     def clean(self):
         cleaned = super().clean()
-        precio = cleaned.get("precio")
+        precio_normal = cleaned.get("precio_normal")
         precio_oferta = cleaned.get("precio_oferta")
-        if precio_oferta and precio and precio_oferta >= precio:
+        if precio_normal and precio_oferta and precio_oferta >= precio_normal:
             self.add_error(
                 "precio_oferta",
                 "El precio de oferta tiene que ser menor al precio normal.",
@@ -63,6 +65,6 @@ class ProductoForm(forms.ModelForm):
         if imagen and hasattr(imagen, "size") and imagen.size > MAX_IMAGE_SIZE_MB * 1024 * 1024:
             raise forms.ValidationError(
                 f"La imagen pesa demasiado (máx. {MAX_IMAGE_SIZE_MB}MB). "
-                "Probá sacar la foto con menos resolución o comprimirla."
+                "Intenta tomar la foto con menos resolución o comprimirla."
             )
         return imagen

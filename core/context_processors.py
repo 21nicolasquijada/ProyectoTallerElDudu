@@ -2,11 +2,13 @@ from urllib.parse import quote
 
 from django.conf import settings
 
+from .horario import tabla_horario
+
 SERVICIOS = [
     {
         "slug": "alineacion-3d",
         "nombre": "Alineación 3D",
-        "imagen": "img/servicios/alineacion-3d.jpeg",
+        "imagen": "img/servicios/alineacion-3d.jpg",
         "descripcion": (
             "Alineación computarizada para asegurar la correcta geometría de las ruedas."
         ),
@@ -127,7 +129,7 @@ SERVICIOS = [
     {
         "slug": "diagnostico",
         "nombre": "Diagnóstico",
-        "imagen": "img/servicios/diagnostico.jpeg",
+        "imagen": "img/servicios/diagnostico.jpg",
         "descripcion": (
             "Evaluación del vehículo para detectar fallas, desgaste o problemas mecánicos."
         ),
@@ -163,40 +165,8 @@ SERVICIOS = [
     },
 ]
 
-# Datos de ejemplo pendientes de reemplazo: el cliente todavía no entregó las
-# direcciones, horarios ni teléfonos reales de cada taller, solo las fotos.
-TALLERES = [
-    {
-        "slug": "centro",
-        "nombre": "Taller El Dudu — Centro",
-        "imagen": "img/talleres/taller-grande.jpeg",
-        "direccion": "Arturo Godoy 115, Paradero 5½",
-        "ciudad": "Viña del Mar",
-        "region": "Valparaíso",
-        "pais": "Chile",
-        "telefono_whatsapp": "56977052009",
-        "horario": [
-            ("Lunes a viernes", "09:00 – 18:30"),
-            ("Sábado", "09:30 – 14:00"),
-            ("Domingo", "Cerrado"),
-        ],
-    },
-    {
-        "slug": "reñaca",
-        "nombre": "Taller El Dudu — Reñaca",
-        "imagen": "img/talleres/taller-pequeno.jpeg",
-        "direccion": "Av. Borgoño 21.500",
-        "ciudad": "Viña del Mar",
-        "region": "Valparaíso",
-        "pais": "Chile",
-        "telefono_whatsapp": "56977052010",
-        "horario": [
-            ("Lunes a viernes", "10:00 – 19:00"),
-            ("Sábado", "10:00 – 13:30"),
-            ("Domingo", "Cerrado"),
-        ],
-    },
-]
+# Tabla de horario legible, derivada de core/horario.py (fuente única).
+HORARIO = tabla_horario()
 
 
 def site_context(request):
@@ -214,5 +184,5 @@ def site_context(request):
         "SOCIAL": settings.SOCIAL,
         "WHATSAPP_URL": whatsapp_url,
         "SERVICIOS": SERVICIOS,
-        "TALLERES": TALLERES,
+        "HORARIO": HORARIO,
     }

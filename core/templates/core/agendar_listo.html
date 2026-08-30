@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Solicitud enviada — {{ SITE_NAME }}{% endblock %}
+{% block robots_meta %}<meta name="robots" content="noindex, follow" />{% endblock %}
+
+{% block content %}
+<section class="mx-auto flex max-w-lg flex-col items-center px-4 py-24 text-center sm:px-6">
+  <span class="flex h-16 w-16 items-center justify-center rounded-full bg-shop-gold/10 text-shop-gold">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-8 w-8 fill-none stroke-current" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+    </svg>
+  </span>
+  <h1 class="mt-6 font-display text-2xl font-bold uppercase tracking-wide text-white sm:text-3xl">
+    Recibimos tu solicitud
+  </h1>
+  <p class="mt-4 text-sm leading-relaxed text-shop-offwhite/70">
+    Gracias por agendar con {{ SITE_NAME }}. Vamos a revisar la disponibilidad y te
+    contactamos por teléfono o WhatsApp para confirmar el día y la hora.
+  </p>
+  <div class="mt-8 flex flex-wrap justify-center gap-4">
+    <a href="{% url 'core:home' %}" class="btn-primary">Volver al inicio</a>
+    <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Escríbenos por WhatsApp</a>
+  </div>
+</section>
+{% endblock %}

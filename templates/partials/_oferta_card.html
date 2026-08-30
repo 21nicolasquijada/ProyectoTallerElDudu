@@ -1,0 +1,26 @@
+{% load core_extras %}
+<article class="card group flex flex-col overflow-hidden shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50">
+  <div class="relative aspect-[4/3] overflow-hidden bg-shop-black">
+    <img src="{{ oferta.imagen.url }}" alt="{{ oferta.titulo }}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy" />
+    <div class="absolute left-3 top-3 flex flex-col gap-1.5">
+      <span class="rounded-full bg-shop-black/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-shop-offwhite backdrop-blur">{{ oferta.get_tipo_display }}</span>
+      {% if oferta.descuento_pct %}
+        <span class="rounded-full bg-shop-red px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Oferta -{{ oferta.descuento_pct }}%</span>
+      {% else %}
+        <span class="rounded-full bg-shop-red px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">Oferta</span>
+      {% endif %}
+    </div>
+  </div>
+  <div class="flex flex-1 flex-col p-4">
+    <h3 class="font-display text-base font-semibold text-white">{{ oferta.titulo }}</h3>
+    {% if oferta.detalle %}<p class="text-sm text-shop-offwhite/60">{{ oferta.detalle }}</p>{% endif %}
+    {% if oferta.descripcion %}<p class="mt-2 text-sm text-shop-offwhite/70">{{ oferta.descripcion }}</p>{% endif %}
+    <p class="mt-2 flex items-baseline gap-2">
+      <span class="font-display text-lg font-bold text-shop-red-bright">{{ oferta.precio_oferta|clp }}</span>
+      {% if oferta.tiene_precio_normal %}
+        <span class="text-sm text-shop-offwhite/40 line-through">{{ oferta.precio_normal|clp }}</span>
+      {% endif %}
+    </p>
+    <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary mt-4 !py-2 !text-xs">Consultar por WhatsApp</a>
+  </div>
+</article>

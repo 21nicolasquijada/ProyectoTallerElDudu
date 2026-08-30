@@ -5,7 +5,7 @@ register = template.Library()
 
 @register.filter
 def clp(value):
-    """Format an integer as Chilean pesos: 150000 -> '$150.000'."""
+    """Formatea un entero como pesos chilenos: 150000 -> '$150.000'."""
     try:
         value = int(value)
     except (TypeError, ValueError):

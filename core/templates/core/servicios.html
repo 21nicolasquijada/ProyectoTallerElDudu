@@ -2,13 +2,13 @@
 {% load static %}
 
 {% block title %}Nuestros servicios — {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}Conocé en detalle los servicios de {{ SITE_NAME }} en {{ BUSINESS.ciudad }}: alineación 3D, vulcanización, balanceo, frenos, simulador de chasis y más.{% endblock %}
+{% block meta_description %}Conoce en detalle los servicios de {{ SITE_NAME }} en {{ BUSINESS.ciudad }}: alineación 3D, vulcanización, balanceo, frenos, simulador de chasis y más.{% endblock %}
 
 {% block content %}
-<section class="relative overflow-hidden border-b border-white/10 bg-shop-red" data-anim="page-header">
+<section class="relative overflow-hidden border-b border-white/10 bg-shop-black-soft/40" data-anim="page-header">
   <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 text-center">
     <h1 class="font-display text-3xl font-bold uppercase tracking-wide text-white">Nuestros servicios</h1>
-    <p class="mt-3 text-sm text-shop-offwhite/90">Todo el detalle de lo que hacemos por tu vehículo.</p>
+    <p class="mt-3 text-sm text-shop-offwhite/70">Todo el detalle de lo que hacemos por tu vehículo.</p>
   </div>
 </section>
 
@@ -46,8 +46,9 @@
     {% endfor %}
   </div>
 
-  <div class="mt-10 text-center">
-    <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-primary">Consultar por WhatsApp</a>
+  <div class="mt-10 flex flex-wrap justify-center gap-4">
+    <a href="{% url 'core:agendar' %}" class="btn-primary">Agendar hora</a>
+    <a href="{{ WHATSAPP_URL }}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Consultar por WhatsApp</a>
   </div>
 </section>
 {% endblock %}
