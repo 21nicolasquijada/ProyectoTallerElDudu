@@ -113,13 +113,8 @@ class Oferta(models.Model):
 
 
 class Cita(models.Model):
-    """Solicitud de hora de un cliente. La confirma el taller a mano desde el
-    panel y avisa al cliente por teléfono o WhatsApp."""
-
-    class Estado(models.TextChoices):
-        PENDIENTE = "PENDIENTE", "Pendiente"
-        CONFIRMADA = "CONFIRMADA", "Confirmada"
-        CANCELADA = "CANCELADA", "Cancelada"
+    """Solicitud de hora de un cliente. El taller la ve en el panel y avisa al
+    cliente por teléfono o WhatsApp."""
 
     nombre = models.CharField("Nombre", max_length=120)
     telefono = models.CharField("Teléfono", max_length=20, validators=[telefono_validator])
@@ -127,9 +122,6 @@ class Cita(models.Model):
     fecha = models.DateField("Fecha")
     hora = models.TimeField("Hora")
     descripcion = models.TextField("Descripción del problema", blank=True)
-    estado = models.CharField(
-        max_length=12, choices=Estado.choices, default=Estado.PENDIENTE, db_index=True
-    )
     creada = models.DateTimeField(auto_now_add=True)
 
     class Meta:

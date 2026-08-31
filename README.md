@@ -44,10 +44,10 @@ descripción. Aparecen en la sección "Ofertas" del inicio ordenadas por el camp
 
 `/agendar/` deja al cliente pedir una hora (nombre, teléfono, servicio, fecha,
 bloque horario y descripción opcional). El formulario valida contra el horario
-de atención y no permite bloques ya tomados. Cada solicitud llega como
-`Cita` en estado *Pendiente*; el taller la ve, confirma o cancela desde
-`/panel/citas/` (con filtros y contadores) y avisa al cliente por teléfono o
-WhatsApp.
+de atención y no permite bloques ya tomados. Cada solicitud queda como `Cita`
+y el taller la ve en `/panel/citas/` (con contadores de hoy/próximas y filtro
+de próximas) para contactar al cliente por teléfono o WhatsApp. Desde el panel
+solo se puede eliminar una cita; no hay estados ni flujo de confirmación.
 
 El horario de atención vive en un solo lugar, `core/horario.py`
 (`HORARIO_SEMANA`): de ahí salen la tabla que se muestra en la web, los bloques

@@ -106,43 +106,21 @@ class CitaListView(StaffRequiredMixin, ListView):
     extra_context = {"seccion_panel": "citas"}
 
     def get_queryset(self):
+        hoy = timezone.localdate()
         qs = Cita.objects.all()
-        estado = self.request.GET.get("estado")
-        if estado in Cita.Estado.values:
-            qs = qs.filter(estado=estado)
+        if self.request.GET.get("filtro") == "proximas":
+            qs = qs.filter(fecha__gte=hoy)
         return qs
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         hoy = timezone.localdate()
         todas = Cita.objects.all()
-        context["total_pendientes"] = todas.filter(estado=Cita.Estado.PENDIENTE).count()
-        context["total_hoy"] = todas.filter(
-            fecha=hoy, estado=Cita.Estado.CONFIRMADA
-        ).count()
-        context["total_proximas"] = todas.filter(
-            fecha__gte=hoy, estado=Cita.Estado.CONFIRMADA
-        ).count()
-        context["estado_actual"] = self.request.GET.get("estado", "")
-        context["estados"] = Cita.Estado.choices
+        context["total_hoy"] = todas.filter(fecha=hoy).count()
+        context["total_proximas"] = todas.filter(fecha__gte=hoy).count()
+        context["total_citas"] = todas.count()
+        context["filtro_actual"] = self.request.GET.get("filtro", "")
         return context
-
-
-class CitaEstadoView(StaffRequiredMixin, View):
-    """Confirma o cancela una cita desde el panel."""
-
-    def post(self, request, pk):
-        cita = get_object_or_404(Cita, pk=pk)
-        nuevo = request.POST.get("estado")
-        if nuevo not in Cita.Estado.values:
-            messages.error(request, "Estado inválido.")
-            return redirect("dashboard:cita_list")
-        cita.estado = nuevo
-        cita.save(update_fields=["estado"])
-        messages.success(
-            request, f"La cita de {cita.nombre} quedó como «{cita.get_estado_display()}»."
-        )
-        return redirect("dashboard:cita_list")
 
 
 class CitaDeleteView(StaffRequiredMixin, View):

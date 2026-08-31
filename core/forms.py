@@ -116,11 +116,7 @@ class AgendarCitaForm(forms.ModelForm):
             )
             return cleaned
 
-        ocupada = (
-            Cita.objects.filter(fecha=fecha, hora=hora)
-            .exclude(estado=Cita.Estado.CANCELADA)
-            .exists()
-        )
+        ocupada = Cita.objects.filter(fecha=fecha, hora=hora).exists()
         if ocupada:
             self.add_error("hora", "Esa hora ya está tomada. Elige otro bloque.")
 

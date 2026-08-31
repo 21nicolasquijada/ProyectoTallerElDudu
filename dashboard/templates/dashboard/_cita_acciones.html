@@ -1,18 +1,4 @@
 <div class="mt-3 flex flex-wrap gap-2 md:mt-0">
-  {% if cita.estado != 'CONFIRMADA' %}
-    <form method="post" action="{% url 'dashboard:cita_estado' cita.pk %}">
-      {% csrf_token %}
-      <input type="hidden" name="estado" value="CONFIRMADA" />
-      <button type="submit" class="btn-secondary !px-3 !py-1.5 !text-xs">Confirmar</button>
-    </form>
-  {% endif %}
-  {% if cita.estado != 'CANCELADA' %}
-    <form method="post" action="{% url 'dashboard:cita_estado' cita.pk %}">
-      {% csrf_token %}
-      <input type="hidden" name="estado" value="CANCELADA" />
-      <button type="submit" class="btn-secondary !px-3 !py-1.5 !text-xs">Cancelar</button>
-    </form>
-  {% endif %}
   <form method="post" action="{% url 'dashboard:cita_delete' cita.pk %}" onsubmit="return confirm('¿Eliminar la cita de {{ cita.nombre|escapejs }}?');">
     {% csrf_token %}
     <button type="submit" class="btn-secondary !px-3 !py-1.5 !text-xs !border-shop-red hover:!text-shop-red-bright">Eliminar</button>

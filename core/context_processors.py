@@ -27,7 +27,7 @@ SERVICIOS = [
     {
         "slug": "balanceo-de-ruedas",
         "nombre": "Balanceo de ruedas",
-        "imagen": "img/servicios/balanceo.jpg",
+        "imagen": "img/servicios/balanceo.jpeg",
         "descripcion": (
             "Corrección del desequilibrio de las ruedas para reducir vibraciones."
         ),
@@ -90,7 +90,7 @@ SERVICIOS = [
     {
         "slug": "frenos",
         "nombre": "Frenos",
-        "imagen": "img/servicios/frenos.jpg",
+        "imagen": "img/servicios/frenos.jpeg",
         "descripcion": (
             "Mantención y reparación del sistema de frenos para una frenada segura y eficiente."
         ),

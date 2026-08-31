@@ -19,6 +19,5 @@ urlpatterns = [
     ),
     path("ofertas/<int:pk>/eliminar/", views.OfertaDeleteView.as_view(), name="oferta_delete"),
     path("citas/", views.CitaListView.as_view(), name="cita_list"),
-    path("citas/<int:pk>/estado/", views.CitaEstadoView.as_view(), name="cita_estado"),
     path("citas/<int:pk>/eliminar/", views.CitaDeleteView.as_view(), name="cita_delete"),
 ]
