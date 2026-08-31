@@ -65,7 +65,7 @@ SERVICIOS = [
     {
         "slug": "tren-delantero-y-trasero",
         "nombre": "Mantención de tren delantero y trasero",
-        "imagen": "img/servicios/tren-delantero-y-trasero.webp",
+        "imagen": "img/servicios/mantencion.webp",
         "descripcion": (
             "Revisión, reparación y reemplazo de componentes de suspensión y dirección."
         ),
