@@ -1,6 +1,9 @@
-Django==5.2.*
-pillow>=10
-pillow-heif
-django-cleanup
-whitenoise
-django-environ
+# Dependencias del proyecto. Versiones acotadas para que el despliegue sea
+# reproducible. Instalar con:  pip install -r requirements.txt
+
+Django>=5.2,<5.3
+pillow>=11,<13
+pillow-heif>=1,<2
+django-cleanup>=9,<10
+whitenoise>=6.9,<7
+django-environ>=0.12,<1

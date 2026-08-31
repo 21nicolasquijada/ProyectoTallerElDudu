@@ -91,14 +91,32 @@ Durante desarrollo, dejar corriendo en otra terminal:
 Si `bin/tailwindcss.exe` no existe (clon nuevo del repo), descargarlo de:
 https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss-windows-x64.exe
 
-## Antes de desplegar a producción
+## Despliegue a producción (cPanel)
 
-1. Copiar `.env.example` a `.env` y completar `DJANGO_SECRET_KEY`, `ALLOWED_HOSTS`, `SITE_DOMAIN`, `SITE_SCHEME`.
-2. `python manage.py collectstatic`
-3. Reconstruir el CSS con `--minify` (arriba) **antes** de collectstatic.
-4. **Imágenes de ofertas (`/media/`):** Whitenoise sirve los archivos estáticos (CSS/JS/imágenes fijas) pero **no** sirve `/media/`. Según dónde se despliegue, hay que servir `/media/` desde el proxy (nginx, etc.) o migrar a un storage tipo S3 con `django-storages`. No dejar esto sin resolver en producción o las fotos de las ofertas no se van a ver. `robots.txt` ya permite rastrear `/media/` para que Google indexe esas fotos.
-5. Confirmar que `DEBUG=False` en `.env`.
-6. Coordenadas del taller: `settings.BUSINESS["lat"]`/`["lng"]` son **aproximadas**. Reemplazar por el pin real de Google Maps (clic derecho sobre el pin → copiar coordenadas) para el JSON-LD `LocalBusiness`.
+La guía paso a paso está en **[`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md)** (hosting Linux
+con cPanel / Setup Python App / Passenger). Resumen:
+
+1. Subir el código **fuera de `public_html`** (Git o zip).
+2. cPanel → *Setup Python App* apuntando a `passenger_wsgi.py` / entry point `application`.
+3. `pip install -r requirements.txt`.
+4. Copiar `.env.example` a `.env` y completar `DJANGO_SECRET_KEY`, `DEBUG=False`,
+   `ALLOWED_HOSTS`, `SITE_DOMAIN`, `SITE_SCHEME` y los datos de CallMeBot.
+5. `python manage.py migrate && python manage.py collectstatic --noinput`.
+6. `python manage.py createsuperuser` (la base parte vacía; este es el acceso al panel).
+7. AutoSSL para https; luego subir `SECURE_HSTS_SECONDS` en `.env`.
+
+Notas:
+
+- El **CSS ya viene compilado** en `static/css/main.css`; no hace falta Node ni Tailwind
+  en el servidor.
+- **`/media/`** (fotos de ofertas) lo sirve Django con `SERVE_MEDIA=True` (por defecto).
+  `robots.txt` permite rastrearlo para que Google indexe esas fotos.
+- La configuración sensible por entorno vive toda en `.env` (ver `.env.example`):
+  clave secreta, dominios, base de datos, rutas de media/logs, HSTS y los datos de
+  CallMeBot (número y API key del taller).
+- Coordenadas del taller: `settings.BUSINESS["lat"]`/`["lng"]` son **aproximadas**.
+  Reemplazar por el pin real de Google Maps para el JSON-LD `LocalBusiness`.
+- Tras publicar: **cambiar la contraseña del panel** y confirmar `DEBUG=False`.
 
 ## Imágenes
 
