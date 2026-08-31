@@ -31,6 +31,17 @@ DIAS_MAX_ADELANTE = 60
 
 DIAS_ES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 
+# Nombres de día como los espera schema.org (openingHoursSpecification).
+DIAS_SCHEMA = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+]
+
 
 def _bloques(apertura: time, cierre: time) -> list[time]:
     """Lista de horas de inicio de bloque entre apertura y cierre (sin pasar del cierre)."""
@@ -83,6 +94,30 @@ def dentro_del_horario(dia: date, hora: time) -> bool:
         datetime.combine(dia, hora) + timedelta(minutes=SLOT_MINUTOS)
     ).time()
     return apertura <= hora and fin_bloque <= cierre
+
+
+def opening_hours_spec() -> list[dict]:
+    """Horario en formato schema.org OpeningHoursSpecification, agrupando días
+    contiguos con el mismo rango. Los días cerrados se omiten."""
+    spec: list[dict] = []
+    i = 0
+    while i < 7:
+        rango = HORARIO_SEMANA[i]
+        j = i
+        while j + 1 < 7 and HORARIO_SEMANA[j + 1] == rango:
+            j += 1
+        if rango is not None:
+            apertura, cierre = rango
+            spec.append(
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [DIAS_SCHEMA[k] for k in range(i, j + 1)],
+                    "opens": f"{apertura:%H:%M}",
+                    "closes": f"{cierre:%H:%M}",
+                }
+            )
+        i = j + 1
+    return spec
 
 
 def tabla_horario() -> list[tuple[str, str]]:

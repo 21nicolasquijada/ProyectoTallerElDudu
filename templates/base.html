@@ -3,20 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}{{ SITE_NAME }} — Neumáticos y llantas en {{ BUSINESS.ciudad }}{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}{{ BUSINESS.descripcion }} Ubicados en {{ BUSINESS.direccion }}, {{ BUSINESS.ciudad }}.{% endblock %}" />
-  {% block robots_meta %}<meta name="robots" content="index, follow" />{% endblock %}
+  <script>document.documentElement.classList.add('js')</script>
+
+  {# meta_title / meta_description vienen del extra_context de cada vista #}
+  {% with page_title=meta_title|default:"Neumáticos y llantas en Viña del Mar" page_desc=meta_description|default:BUSINESS.descripcion %}
+  <title>{{ page_title }} · {{ SITE_NAME }}</title>
+  <meta name="description" content="{{ page_desc }}" />
+  {% block robots_meta %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />{% endblock %}
   <link rel="canonical" href="{% block canonical %}{{ SITE_SCHEME }}://{{ SITE_DOMAIN }}{{ request.path }}{% endblock %}" />
+  <meta name="author" content="{{ SITE_NAME }}" />
+
+  {# Ubicación (SEO local) #}
+  <meta name="geo.region" content="{{ BUSINESS.region_codigo }}" />
+  <meta name="geo.placename" content="{{ BUSINESS.ciudad }}" />
+  <meta name="geo.position" content="{{ BUSINESS.lat }};{{ BUSINESS.lng }}" />
+  <meta name="ICBM" content="{{ BUSINESS.lat }}, {{ BUSINESS.lng }}" />
 
   {# Open Graph / Twitter #}
   <meta property="og:site_name" content="{{ SITE_NAME }}" />
   <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
-  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }}{% endblock %}" />
-  <meta property="og:description" content="{% block og_description %}{{ BUSINESS.descripcion }}{% endblock %}" />
+  <meta property="og:title" content="{{ page_title }} · {{ SITE_NAME }}" />
+  <meta property="og:description" content="{{ page_desc }}" />
   <meta property="og:url" content="{{ SITE_SCHEME }}://{{ SITE_DOMAIN }}{{ request.path }}" />
   <meta property="og:image" content="{% block og_image %}{{ SITE_SCHEME }}://{{ SITE_DOMAIN }}{% static 'img/og-image.jpg' %}{% endblock %}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="{{ SITE_NAME }} — {{ BUSINESS.ciudad }}" />
   <meta property="og:locale" content="es_CL" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page_title }} · {{ SITE_NAME }}" />
+  <meta name="twitter:description" content="{{ page_desc }}" />
+  <meta name="twitter:image" content="{{ SITE_SCHEME }}://{{ SITE_DOMAIN }}{% static 'img/og-image.jpg' %}" />
+  {% endwith %}
 
   {# Icons / manifest #}
   <link rel="icon" href="{% static 'img/favicon-32.png' %}" sizes="32x32" type="image/png" />
@@ -30,6 +49,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+
+  {# Scripts diferidos: no bloquean el render y ejecutan en orden tras el parseo. #}
+  <script defer src="{% static 'js/img-loading.js' %}"></script>
+  <script defer src="{% static 'js/vendor/gsap.min.js' %}"></script>
+  <script defer src="{% static 'js/vendor/ScrollTrigger.min.js' %}"></script>
+  <script defer src="{% static 'js/animations.js' %}"></script>
+
   {% block extra_head %}{% endblock %}
 
   {% include "partials/_jsonld_localbusiness.html" %}
@@ -51,9 +77,5 @@
 
   {% include "partials/_footer.html" %}
   {% include "partials/_whatsapp_button.html" %}
-
-  <script src="{% static 'js/vendor/gsap.min.js' %}"></script>
-  <script src="{% static 'js/vendor/ScrollTrigger.min.js' %}"></script>
-  <script src="{% static 'js/animations.js' %}"></script>
 </body>
 </html>

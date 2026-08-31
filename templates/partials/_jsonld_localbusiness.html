@@ -1,20 +1,2 @@
-{% load static %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": ["AutoPartsStore", "TireShop"],
-  "name": "{{ BUSINESS.nombre }}",
-  "description": "{{ BUSINESS.descripcion }}",
-  "image": "{{ SITE_SCHEME }}://{{ SITE_DOMAIN }}{% static 'img/og-image.jpg' %}",
-  "telephone": "+{{ BUSINESS.telefono_whatsapp }}",
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "{{ BUSINESS.direccion }}",
-    "addressLocality": "{{ BUSINESS.ciudad }}",
-    "addressRegion": "{{ BUSINESS.region }}",
-    "addressCountry": "{{ BUSINESS.pais_codigo }}"
-  },
-  "url": "{{ SITE_SCHEME }}://{{ SITE_DOMAIN }}/"
-}
-</script>
+{% load core_extras %}{% localbusiness_jsonld %}
+{% website_jsonld %}

@@ -37,8 +37,16 @@ BUSINESS = {
     "direccion": "Arturo Godoy 115, Paradero 5½",
     "ciudad": "Viña del Mar",
     "region": "Valparaíso",
+    "region_codigo": "CL-VS",
     "pais": "Chile",
     "pais_codigo": "CL",
+    # Coordenadas APROXIMADAS de Arturo Godoy 115 (Paradero 5½), Viña del Mar.
+    # Ajustar con el pin real de Google Maps (clic derecho → copiar coordenadas).
+    # Como texto para que las plantillas no las localicen (coma decimal).
+    "lat": "-33.01950",
+    "lng": "-71.53610",
+    # Zonas que atiende el taller (SEO local).
+    "zonas": ["Viña del Mar", "Valparaíso", "Quilpué", "Villa Alemana", "Concón"],
 }
 
 # Perfiles de redes sociales del negocio
@@ -150,10 +158,11 @@ STORAGES = {
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-# Mobile uploads from phone cameras can be large; allow up to 10MB and let
-# OfertaForm reject anything bigger with a friendly Spanish error.
-DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
-FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
+# Mobile uploads from phone cameras can be large; allow up to 16MB (the server
+# re-encodes offer photos to WebP on save). OfertaForm rejects anything bigger
+# with a friendly Spanish error.
+DATA_UPLOAD_MAX_MEMORY_SIZE = 16 * 1024 * 1024
+FILE_UPLOAD_MAX_MEMORY_SIZE = 16 * 1024 * 1024
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

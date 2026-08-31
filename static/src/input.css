@@ -2,7 +2,6 @@
 
 @source "../../templates";
 @source "../../core/templates";
-@source "../../catalog/templates";
 @source "../../dashboard/templates";
 
 @theme {
@@ -51,5 +50,17 @@
   }
   .field-label {
     @apply mb-1 block text-sm font-medium text-shop-offwhite/80;
+  }
+  /* Aparición suave de imágenes (controlada por static/js/img-loading.js).
+     El opacity:0 solo aplica si <html> tiene la clase "js": sin JS la imagen
+     se ve normal. */
+  .js-fade {
+    transition: opacity 0.5s ease;
+  }
+  .js .js-fade {
+    opacity: 0;
+  }
+  .js .js-fade.is-loaded {
+    opacity: 1;
   }
 }

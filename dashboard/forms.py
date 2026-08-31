@@ -2,7 +2,9 @@ from django import forms
 
 from core.models import Oferta
 
-MAX_IMAGE_SIZE_MB = 8
+# La foto se reencoda a WebP al guardar, así que aceptamos originales grandes
+# (fotos de teléfono, HEIC) y dejamos que el servidor las comprima.
+MAX_IMAGE_SIZE_MB = 15
 
 
 class OfertaForm(forms.ModelForm):

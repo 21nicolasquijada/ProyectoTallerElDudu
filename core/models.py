@@ -1,11 +1,18 @@
 from io import BytesIO
 
 from django.core.files.base import ContentFile
+from django.core.files.uploadedfile import UploadedFile
 from django.core.validators import RegexValidator
 from django.db import models
 from PIL import Image, ImageOps
 
-MAX_IMAGE_DIMENSION = 1600
+# Lado máximo (px) al que se reescala una foto de oferta. El card se muestra a
+# ~400px de ancho, así que 1280 cubre pantallas retina con margen de sobra.
+MAX_IMAGE_DIMENSION = 1280
+
+# Calidad WebP para las fotos de ofertas (0-100). 80 es visualmente indistinguible
+# de la original en fotos y pesa ~30% menos que un JPEG equivalente.
+WEBP_QUALITY = 80
 
 telefono_validator = RegexValidator(
     regex=r"^\+?[0-9()\-\s]{8,20}$",
@@ -74,28 +81,35 @@ class Oferta(models.Model):
         return self.titulo
 
     def save(self, *args, **kwargs):
-        if self.imagen:
-            self._compress_imagen()
+        if self.imagen and self._imagen_necesita_proceso():
+            self._optimizar_imagen()
         super().save(*args, **kwargs)
 
-    def _compress_imagen(self):
-        """Reduce fotos de cámara de teléfono para que el sitio cargue rápido.
+    def _imagen_necesita_proceso(self) -> bool:
+        """True solo cuando hay una foto nueva que optimizar.
 
-        Es idempotente: una imagen que ya está dentro de MAX_IMAGE_DIMENSION se
-        deja intacta en vez de re-codificarla.
+        Se procesa si la subida viene del formulario (``UploadedFile``) o si el
+        archivo guardado todavía no está en WebP (p. ej. datos antiguos). Guardar
+        la oferta para togglear ``activa`` no vuelve a tocar la imagen.
         """
-        self.imagen.open()
-        img = Image.open(self.imagen)
-        if img.width <= MAX_IMAGE_DIMENSION and img.height <= MAX_IMAGE_DIMENSION:
-            self.imagen.seek(0)
-            return
+        archivo = getattr(self.imagen, "file", None)
+        if isinstance(archivo, UploadedFile):
+            return True
+        return not self.imagen.name.lower().endswith(".webp")
 
-        img = ImageOps.exif_transpose(img).convert("RGB")
+    def _optimizar_imagen(self):
+        """Normaliza y comprime la foto: corrige la orientación EXIF, la reescala
+        a MAX_IMAGE_DIMENSION y la reencoda como WebP para que el sitio cargue
+        rápido. La foto original (JPEG/PNG/HEIC) se descarta."""
+        self.imagen.open()
+        img = ImageOps.exif_transpose(Image.open(self.imagen)).convert("RGB")
         img.thumbnail((MAX_IMAGE_DIMENSION, MAX_IMAGE_DIMENSION), Image.LANCZOS)
 
         buffer = BytesIO()
-        img.save(buffer, format="JPEG", quality=85, optimize=True)
-        name = self.imagen.name.rsplit(".", 1)[0] + ".jpg"
+        img.save(buffer, format="WEBP", quality=WEBP_QUALITY, method=6)
+        # FileField.save() aplica upload_to sobre el basename, así que basta con
+        # cambiarle la extensión al nombre actual.
+        name = self.imagen.name.rsplit(".", 1)[0] + ".webp"
         self.imagen.save(name, ContentFile(buffer.getvalue()), save=False)
 
     @property

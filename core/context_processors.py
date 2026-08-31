@@ -8,7 +8,7 @@ SERVICIOS = [
     {
         "slug": "alineacion-3d",
         "nombre": "Alineación 3D",
-        "imagen": "img/servicios/alineacion-3d.jpg",
+        "imagen": "img/servicios/alineacion-3d.webp",
         "descripcion": (
             "Alineación computarizada para asegurar la correcta geometría de las ruedas."
         ),
@@ -27,7 +27,7 @@ SERVICIOS = [
     {
         "slug": "balanceo-de-ruedas",
         "nombre": "Balanceo de ruedas",
-        "imagen": "img/servicios/balanceo.jpeg",
+        "imagen": "img/servicios/balanceo.webp",
         "descripcion": (
             "Corrección del desequilibrio de las ruedas para reducir vibraciones."
         ),
@@ -46,7 +46,7 @@ SERVICIOS = [
     {
         "slug": "simulador-de-chasis",
         "nombre": "Simulador de chasis",
-        "imagen": "img/servicios/simulador-de-chasis.jpg",
+        "imagen": "img/servicios/simulador-de-chasis.webp",
         "descripcion": (
             "Evaluación de los componentes del vehículo mediante un simulador de chasis."
         ),
@@ -65,7 +65,7 @@ SERVICIOS = [
     {
         "slug": "tren-delantero-y-trasero",
         "nombre": "Mantención de tren delantero y trasero",
-        "imagen": "img/servicios/tren-delantero-y-trasero.jpg",
+        "imagen": "img/servicios/tren-delantero-y-trasero.webp",
         "descripcion": (
             "Revisión, reparación y reemplazo de componentes de suspensión y dirección."
         ),
@@ -90,7 +90,7 @@ SERVICIOS = [
     {
         "slug": "frenos",
         "nombre": "Frenos",
-        "imagen": "img/servicios/frenos.jpeg",
+        "imagen": "img/servicios/frenos.webp",
         "descripcion": (
             "Mantención y reparación del sistema de frenos para una frenada segura y eficiente."
         ),
@@ -109,7 +109,7 @@ SERVICIOS = [
     {
         "slug": "vulcanizacion",
         "nombre": "Vulcanización",
-        "imagen": "img/servicios/vulcanizacion.jpg",
+        "imagen": "img/servicios/vulcanizacion.webp",
         "descripcion": (
             "Servicios relacionados con la reparación y mantenimiento de neumáticos."
         ),
@@ -129,7 +129,7 @@ SERVICIOS = [
     {
         "slug": "diagnostico",
         "nombre": "Diagnóstico",
-        "imagen": "img/servicios/diagnostico.jpg",
+        "imagen": "img/servicios/diagnostico.webp",
         "descripcion": (
             "Evaluación del vehículo para detectar fallas, desgaste o problemas mecánicos."
         ),
@@ -148,7 +148,7 @@ SERVICIOS = [
     {
         "slug": "soportes-de-motor",
         "nombre": "Soportes y componentes de motor",
-        "imagen": "img/servicios/soportes-de-motor.jpg",
+        "imagen": "img/servicios/soportes-de-motor.webp",
         "descripcion": (
             "Revisión y cambio de soportes de motor y detección de vibraciones anormales."
         ),

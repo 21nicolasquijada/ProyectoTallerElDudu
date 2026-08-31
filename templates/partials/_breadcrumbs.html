@@ -1,0 +1,7 @@
+{% if breadcrumb %}
+<nav aria-label="Ruta de navegación" class="mb-1 text-xs font-medium uppercase tracking-wide text-shop-offwhite/50">
+  <a href="{% url 'core:home' %}" class="transition hover:text-shop-gold">Inicio</a>
+  <span aria-hidden="true" class="mx-1.5">/</span>
+  <span class="text-shop-offwhite/80" aria-current="page">{{ breadcrumb }}</span>
+</nav>
+{% endif %}

@@ -1,7 +1,7 @@
 {% load core_extras %}
 <article class="card group flex flex-col overflow-hidden shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/50">
   <div class="relative aspect-[4/3] overflow-hidden bg-shop-black">
-    <img src="{{ oferta.imagen.url }}" alt="{{ oferta.titulo }}" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" loading="lazy" />
+    <img src="{{ oferta.imagen.url }}" alt="{{ oferta.get_tipo_display }} {{ oferta.titulo }} — oferta en {{ SITE_NAME }}" width="1200" height="900" loading="lazy" decoding="async" class="js-fade h-full w-full object-cover transition duration-300 group-hover:scale-105" />
     <div class="absolute left-3 top-3 flex flex-col gap-1.5">
       <span class="rounded-full bg-shop-black/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-shop-offwhite backdrop-blur">{{ oferta.get_tipo_display }}</span>
       {% if oferta.descuento_pct %}

@@ -96,11 +96,29 @@ https://github.com/tailwindlabs/tailwindcss/releases/latest/download/tailwindcss
 1. Copiar `.env.example` a `.env` y completar `DJANGO_SECRET_KEY`, `ALLOWED_HOSTS`, `SITE_DOMAIN`, `SITE_SCHEME`.
 2. `python manage.py collectstatic`
 3. Reconstruir el CSS con `--minify` (arriba) **antes** de collectstatic.
-4. **Imágenes de ofertas (`/media/`):** Whitenoise sirve los archivos estáticos (CSS/JS/imágenes fijas) pero **no** sirve `/media/`. Según dónde se despliegue, hay que servir `/media/` desde el proxy (nginx, etc.) o migrar a un storage tipo S3 con `django-storages`. No dejar esto sin resolver en producción o las fotos de las ofertas no se van a ver.
+4. **Imágenes de ofertas (`/media/`):** Whitenoise sirve los archivos estáticos (CSS/JS/imágenes fijas) pero **no** sirve `/media/`. Según dónde se despliegue, hay que servir `/media/` desde el proxy (nginx, etc.) o migrar a un storage tipo S3 con `django-storages`. No dejar esto sin resolver en producción o las fotos de las ofertas no se van a ver. `robots.txt` ya permite rastrear `/media/` para que Google indexe esas fotos.
 5. Confirmar que `DEBUG=False` en `.env`.
+6. Coordenadas del taller: `settings.BUSINESS["lat"]`/`["lng"]` son **aproximadas**. Reemplazar por el pin real de Google Maps (clic derecho sobre el pin → copiar coordenadas) para el JSON-LD `LocalBusiness`.
+
+## Imágenes
+
+- **Ofertas:** al guardarse, cada foto se corrige de orientación (EXIF), se reescala a
+  1280px de lado máximo y se reencoda a **WebP** (`Oferta._optimizar_imagen` en
+  `core/models.py`). Acepta JPEG/PNG/HEIC de hasta 15MB. Togglear "visible" no reprocesa la foto.
+- **Estáticas:** las imágenes de `static/img/` están en WebP (salvo `og-image.jpg` y los
+  favicon PNG). Si se agregan nuevas, convertirlas antes de subirlas.
+- Las `<img>` llevan `width`/`height` (evita saltos de layout) y aparecen con un fade
+  suave vía `static/js/img-loading.js` + la utilidad `.js-fade`.
 
 ## SEO
 
-- `/sitemap.xml` y `/robots.txt` se generan dinámicamente (usan `SITE_DOMAIN`/`SITE_SCHEME` de `.env`).
+- `/sitemap.xml` (con `priority`/`changefreq`/`lastmod`) y `/robots.txt` se generan
+  dinámicamente (usan `SITE_DOMAIN`/`SITE_SCHEME` de `.env`). Bumpear
+  `core.sitemaps.CONTENIDO_ACTUALIZADO` cuando cambie el contenido de las páginas.
 - El panel (`/panel/`) está bloqueado en `robots.txt` y no aparece en el sitemap.
-- El sitio tiene JSON-LD `LocalBusiness` (AutoPartsStore / TireShop) con la dirección real.
+- `<title>` y meta description por página vienen del `extra_context` de cada vista
+  (`core/views.py`); Open Graph y Twitter Card se derivan de ahí en `templates/base.html`.
+- Datos estructurados JSON-LD (template tags en `core/templatetags/core_extras.py`):
+  `LocalBusiness` con `geo`, `openingHoursSpecification` (derivado de `core/horario.py`),
+  `sameAs` y `areaServed`; `WebSite`; `BreadcrumbList` en páginas internas; e `ItemList`
+  de `Service` en `/servicios`.
