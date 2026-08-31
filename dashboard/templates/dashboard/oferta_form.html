@@ -62,7 +62,7 @@
   <div>
     <label for="{{ form.imagen.id_for_label }}" class="field-label">Foto del producto</label>
     {{ form.imagen }}
-    <p class="mt-1 text-xs text-shop-offwhite/50">Puedes tomar la foto directo con la cámara. Máximo 8MB.</p>
+    <p class="mt-1 text-xs text-shop-offwhite/50">Puedes tomar la foto directo con la cámara. Máximo 15MB; se optimiza sola al guardar.</p>
     {% for error in form.imagen.errors %}<p class="mt-1 text-sm text-shop-red-bright">{{ error }}</p>{% endfor %}
     <img id="imagen-preview" src="{% if object and object.imagen %}{{ object.imagen.url }}{% endif %}" alt="Vista previa" class="mt-3 h-40 w-40 rounded-md border border-white/10 object-cover {% if not object or not object.imagen %}hidden{% endif %}" />
   </div>

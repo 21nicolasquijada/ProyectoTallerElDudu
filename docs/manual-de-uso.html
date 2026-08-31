@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Manual de uso — Taller El Dudu</title>
+<style>
+  :root{
+    --rojo:#ad0303; --rojo-claro:#d6231f; --oro:#b9860b; --tinta:#1c1c1c;
+    --gris:#5c5c5c; --linea:#e2e2e2; --fondo-nota:#fbf3e4;
+  }
+  *{box-sizing:border-box}
+  html{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);line-height:1.6;font-size:12pt}
+  body{margin:0}
+
+  @page{size:A4;margin:20mm 18mm}
+  @page:first{margin:0}
+
+  h1,h2,h3{font-family:"Oswald","Segoe UI",Arial,sans-serif;line-height:1.2;font-weight:600}
+  h2{font-size:19pt;color:var(--rojo);border-bottom:3px solid var(--oro);padding-bottom:4px;margin:0 0 14px}
+  h3{font-size:13.5pt;margin:22px 0 6px;color:var(--tinta)}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin:4px 0}
+  strong{color:#000}
+  code{background:#f0f0f0;border:1px solid var(--linea);border-radius:3px;padding:1px 5px;font-size:10.5pt}
+
+  .seccion{page-break-before:always;padding-top:4mm}
+  .seccion:first-of-type{page-break-before:avoid}
+
+  /* Portada */
+  .portada{
+    height:297mm;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;background:var(--tinta);color:#fff;padding:0 24mm;page-break-after:always;
+  }
+  .portada .marca{font-family:"Oswald",Arial,sans-serif;font-size:15pt;letter-spacing:.25em;color:var(--oro);text-transform:uppercase}
+  .portada h1{font-size:40pt;margin:10mm 0 4mm;color:#fff;text-transform:uppercase}
+  .portada h1 span{color:var(--rojo-claro)}
+  .portada .sub{font-size:14pt;color:#cfcfcf;max-width:130mm}
+  .portada .pie{position:absolute;bottom:22mm;font-size:10pt;color:#8f8f8f}
+  .portada .barra{width:60mm;height:4px;background:var(--rojo);margin:0 auto}
+
+  figure{margin:14px 0 18px;page-break-inside:avoid;text-align:center}
+  figure img{max-width:100%;max-height:200mm;width:auto;border:1px solid var(--linea);border-radius:6px;display:block;margin:0 auto}
+  figcaption{font-size:9.5pt;color:var(--gris);margin-top:6px;text-align:center}
+
+  .nota{background:var(--fondo-nota);border-left:4px solid var(--oro);padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0;font-size:11pt}
+  .nota strong{color:var(--oro)}
+  .aviso{background:#fdecec;border-left:4px solid var(--rojo);padding:10px 14px;margin:12px 0;border-radius:0 6px 6px 0;font-size:11pt}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:11pt}
+  th,td{border:1px solid var(--linea);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#f6f2ea;font-family:"Oswald",Arial,sans-serif;font-weight:600}
+
+  .indice ol{padding-left:20px}
+  .indice a{color:var(--tinta);text-decoration:none}
+  .encab{display:flex;justify-content:space-between;font-size:9pt;color:var(--gris);border-bottom:1px solid var(--linea);padding-bottom:4px;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="marca">Taller El Dudu · Viña del Mar</div>
+  <h1>Manual de <span>uso</span><br>del sitio web</h1>
+  <div class="barra"></div>
+  <p class="sub" style="margin-top:8mm">Cómo administrar las ofertas y las horas agendadas desde el panel, y qué ve el cliente en la página.</p>
+  <div class="pie">Documento de entrega · Actualizado a agosto 2026</div>
+</section>
+
+<!-- ÍNDICE -->
+<section class="seccion indice">
+  <div class="encab"><span>Taller El Dudu — Manual de uso</span><span>Índice</span></div>
+  <h2>Contenido</h2>
+  <ol>
+    <li>El sitio web: qué ve el cliente</li>
+    <li>El panel de administración: entrar y salir</li>
+    <li>Ofertas: publicar, editar, ocultar y eliminar</li>
+    <li>Horas agendadas (citas): revisar y gestionar</li>
+    <li>Horario de atención</li>
+    <li>Preguntas frecuentes</li>
+    <li>Datos de acceso y soporte</li>
+  </ol>
+  <div class="nota">
+    <strong>En una frase:</strong> el sitio funciona solo. Lo único que administras a diario
+    es <strong>subir ofertas</strong> y <strong>revisar las horas que pide la gente</strong>,
+    todo desde el panel en <code>/panel/</code>.
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="seccion">
+  <div class="encab"><span>Taller El Dudu — Manual de uso</span><span>1 · El sitio web</span></div>
+  <h2>1. El sitio web: qué ve el cliente</h2>
+  <p>El sitio tiene cinco páginas, siempre accesibles desde el menú superior:</p>
+  <table>
+    <tr><th>Página</th><th>Para qué sirve</th></tr>
+    <tr><td><strong>Inicio</strong></td><td>Presentación del taller, resumen de servicios, cómo trabajan y la sección de <strong>Ofertas</strong> (lo que tú cargas).</td></tr>
+    <tr><td><strong>Nosotros</strong></td><td>Historia del taller, el equipo y por qué elegirlos.</td></tr>
+    <tr><td><strong>Servicios</strong></td><td>Detalle de cada servicio con foto y lo que incluye.</td></tr>
+    <tr><td><strong>Ubicación</strong></td><td>Dirección, horarios, mapa y botón para llegar.</td></tr>
+    <tr><td><strong>Agendar hora</strong></td><td>Formulario para que el cliente pida una hora. Lo que se llena ahí te llega al panel (ver sección 4).</td></tr>
+  </table>
+  <p>En todas las páginas hay un botón verde de <strong>WhatsApp</strong> (abajo a la derecha y en el menú)
+  que abre una conversación directa con el número del taller.</p>
+
+  <figure>
+    <img src="manual-assets/01-inicio.png" alt="Página de inicio">
+    <figcaption>Página de inicio. La sección "Ofertas" muestra lo que cargues desde el panel.</figcaption>
+  </figure>
+
+  <div class="nota">
+    <strong>No hay que tocar textos ni fotos de las páginas.</strong> Si necesitas cambiar
+    un texto, una foto de un servicio o los horarios, se hace desde el código: escríbenos
+    y lo actualizamos (ver sección 7).
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="seccion">
+  <div class="encab"><span>Taller El Dudu — Manual de uso</span><span>2 · El panel</span></div>
+  <h2>2. El panel de administración</h2>
+
+  <h3>Cómo entrar</h3>
+  <ol>
+    <li>Abre el navegador y entra a <code>tudominio.cl/panel/</code>
+        (mientras se prueba: <code>tudominio.cl/panel/login/</code>).</li>
+    <li>Escribe el <strong>usuario</strong> y la <strong>contraseña</strong> que te entregamos
+        (ver sección 7) y toca <strong>Ingresar</strong>.</li>
+  </ol>
+
+  <figure>
+    <img src="manual-assets/03-panel-login.png" alt="Pantalla de ingreso al panel">
+    <figcaption>Pantalla de ingreso al panel.</figcaption>
+  </figure>
+
+  <p>Una vez dentro, arriba tienes dos secciones: <strong>Ofertas</strong> y <strong>Citas</strong>.
+  Puedes cambiar entre ellas cuando quieras.</p>
+
+  <h3>Cómo salir</h3>
+  <p>Toca <strong>Salir</strong> en el menú superior. Hazlo siempre si usas un computador
+  compartido o el del taller.</p>
+
+  <div class="aviso">
+    <strong>Importante:</strong> cambia la contraseña que te entregamos apenas recibas el sitio.
+    Pídenos ayuda si no sabes cómo; es un paso rápido.
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="seccion">
+  <div class="encab"><span>Taller El Dudu — Manual de uso</span><span>3 · Ofertas</span></div>
+  <h2>3. Ofertas</h2>
+  <p>Las <strong>ofertas</strong> son lo único que se publica en el sitio de forma dinámica:
+  neumáticos o llantas puntuales con precio rebajado. Aparecen en la sección "Ofertas"
+  de la página de inicio.</p>
+
+  <figure>
+    <img src="manual-assets/04-ofertas-listado.png" alt="Listado de ofertas en el panel">
+    <figcaption>Listado de ofertas. Arriba, los contadores; a la derecha de cada fila, las acciones.</figcaption>
+  </figure>
+
+  <h3>3.1 Publicar una oferta nueva</h3>
+  <ol>
+    <li>En el panel, entra a <strong>Ofertas</strong> y toca <strong>+ Nueva oferta</strong>.</li>
+    <li>Completa los datos (ver la tabla de abajo).</li>
+    <li>Toca <strong>Guardar</strong>. La oferta aparece de inmediato en el sitio si dejaste
+        marcada la casilla <strong>"Visible en el sitio"</strong>.</li>
+  </ol>
+
+  <figure>
+    <img src="manual-assets/05-oferta-form.png" alt="Formulario de nueva oferta">
+    <figcaption>Formulario para crear o editar una oferta.</figcaption>
+  </figure>
+
+  <h3>3.2 Qué significa cada campo</h3>
+  <table>
+    <tr><th>Campo</th><th>Qué poner</th></tr>
+    <tr><td><strong>Tipo de producto</strong></td><td>Neumático o Llanta. Obligatorio.</td></tr>
+    <tr><td><strong>Título</strong></td><td>Nombre claro del producto. Ej: <em>Neumático Michelin Primacy 4 195/65 R15</em>. Obligatorio.</td></tr>
+    <tr><td><strong>Detalle corto</strong></td><td>Marca y medida en pocas palabras. Ej: <em>Michelin · 195/65 R15</em>. Opcional.</td></tr>
+    <tr><td><strong>Descripción</strong></td><td>Texto más largo si quieres explicar algo (estado, cantidad, condiciones). Opcional.</td></tr>
+    <tr><td><strong>Precio normal (CLP)</strong></td><td>Precio antes del descuento. Si lo pones, se muestra <span style="text-decoration:line-through">tachado</span> al lado del precio de oferta. Opcional.</td></tr>
+    <tr><td><strong>Precio de oferta (CLP)</strong></td><td>El precio con descuento. Solo el número, sin puntos ni "$". Obligatorio. Debe ser menor al precio normal.</td></tr>
+    <tr><td><strong>Orden</strong></td><td>Número que decide la posición. <strong>El menor aparece primero.</strong> Si todas tienen 0, se ordenan por fecha.</td></tr>
+    <tr><td><strong>Foto del producto</strong></td><td>Una foto del producto. Ver consejos abajo.</td></tr>
+    <tr><td><strong>Visible en el sitio</strong></td><td>Marcada = se muestra. Desmarcada = queda guardada pero oculta.</td></tr>
+  </table>
+
+  <h3>3.3 Editar, ocultar o eliminar</h3>
+  <p>En el listado de ofertas, cada fila tiene tres botones:</p>
+  <ul>
+    <li><strong>Editar:</strong> cambia cualquier dato o la foto.</li>
+    <li><strong>Ocultar / Mostrar:</strong> saca o vuelve a poner la oferta en el sitio sin borrarla.
+        Úsalo cuando se acaba el stock y podría volver.</li>
+    <li><strong>Eliminar:</strong> borra la oferta para siempre. Pide confirmación. Úsalo solo si
+        de verdad no la vas a necesitar más.</li>
+  </ul>
+
+  <h3>3.4 Consejos para las fotos</h3>
+  <ul>
+    <li>Saca la foto con <strong>buena luz</strong> y el producto <strong>centrado</strong>.
+        Se recorta en forma rectangular (apaisada), así que deja aire alrededor.</li>
+    <li>Puedes tomarla directo con la cámara del teléfono desde el mismo formulario.</li>
+    <li><strong>No te preocupes por el peso ni el tamaño:</strong> el sitio comprime y optimiza
+        la foto solo al guardar. Acepta fotos de hasta 15 MB.</li>
+    <li>Evita fotos con mucho texto encima o con marca de agua de otra tienda.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section class="seccion">
+  <div class="encab"><span>Taller El Dudu — Manual de uso</span><span>4 · Citas</span></div>
+  <h2>4. Horas agendadas (citas)</h2>
+
+  <h3>4.1 Cómo llega una cita</h3>
+  <p>El cliente entra a <strong>Agendar hora</strong>, elige servicio, día y horario, deja su
+  nombre y teléfono, y envía. El sistema no deja elegir un bloque ya tomado ni un horario
+  fuera de la atención del taller.</p>
+
+  <div class="nota">
+    <strong>Apenas entra una cita nueva, te llega un mensaje de WhatsApp</strong> al número del
+    taller con todos los datos: nombre, teléfono, servicio, día, hora y el problema que describió.
+  </div>
+
+  <h3>4.2 Revisar y contactar al cliente</h3>
+  <p>En el panel, entra a <strong>Citas</strong>. Vas a ver:</p>
+  <ul>
+    <li><strong>Contadores</strong> arriba: cuántas hay <strong>hoy</strong>, cuántas
+        <strong>próximas</strong> (de hoy en adelante) y el <strong>total</strong>.</li>
+    <li>Un filtro <strong>Todas / Próximas</strong> para esconder las que ya pasaron.</li>
+    <li>La lista con el <strong>nombre</strong>, el <strong>teléfono</strong> (tocándolo se llama
+        directo desde el celular), <strong>cuándo</strong> es la hora, el <strong>servicio</strong>
+        y lo que el cliente escribió.</li>
+  </ul>
+  <p>El taller <strong>contacta al cliente por teléfono o WhatsApp</strong> para confirmar la hora.
+  No hay que marcar nada en el sistema: la lista es solo tu agenda de referencia.</p>
+
+  <figure>
+    <img src="manual-assets/06-citas.png" alt="Listado de citas en el panel">
+    <figcaption>Listado de horas agendadas. El teléfono es un enlace directo para llamar.</figcaption>
+  </figure>
+
+  <h3>4.3 Eliminar una cita</h3>
+  <p>Cuando la hora ya pasó, se canceló o fue una prueba, toca <strong>Eliminar</strong> en esa fila.
+  Pide confirmación y no se puede deshacer. Mantener la lista limpia ayuda a que los contadores
+  sean útiles.</p>
+
+  <div class="nota">
+    <strong>Sugerencia:</strong> revisa las citas al comenzar el día y una vez en la tarde.
+    Así ninguna hora queda sin confirmar.
+  </div>
+
+  <figure style="margin-top:20px">
+    <img src="manual-assets/02-agendar.png" alt="Formulario de agendar hora que ve el cliente">
+    <figcaption>Así ve el cliente el formulario de "Agendar hora".</figcaption>
+  </figure>
+</section>
+
+<!-- 5 -->
+<section class="seccion">
+  <div class="encab"><span>Taller El Dudu — Manual de uso</span><span>5 · Horario</span></div>
+  <h2>5. Horario de atención</h2>
+  <p>El horario que se muestra en la web, los bloques que puede elegir el cliente al agendar
+  y la validación del formulario <strong>salen todos del mismo lugar</strong>. Hoy está configurado así:</p>
+  <table>
+    <tr><th>Día</th><th>Horario</th></tr>
+    <tr><td>Lunes a Viernes</td><td>09:00 – 18:30</td></tr>
+    <tr><td>Sábado</td><td>09:30 – 14:00</td></tr>
+    <tr><td>Domingo</td><td>Cerrado</td></tr>
+  </table>
+  <div class="aviso">
+    Si el horario real es distinto o cambia más adelante, <strong>avísanos</strong> y lo
+    actualizamos en un solo lugar. No se administra desde el panel.
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="seccion">
+  <div class="encab"><span>Taller El Dudu — Manual de uso</span><span>6 · Preguntas frecuentes</span></div>
+  <h2>6. Preguntas frecuentes</h2>
+
+  <h3>Subí una oferta y no aparece en el sitio</h3>
+  <p>Revisa que la casilla <strong>"Visible en el sitio"</strong> esté marcada. Si está marcada
+  y aún no aparece, actualiza la página del sitio (Ctrl + F5).</p>
+
+  <h3>La foto de la oferta se ve cortada</h3>
+  <p>La foto se recorta a un rectángulo apaisado. Vuelve a <strong>Editar</strong> la oferta y
+  sube una foto con el producto más centrado y con espacio alrededor.</p>
+
+  <h3>No me llegó el WhatsApp de una cita nueva</h3>
+  <p>El aviso depende de un servicio externo (CallMeBot) configurado con el número del taller.
+  Si dejó de llegar, escríbenos: hay que revisar la configuración. Las citas igual quedan
+  guardadas en el panel aunque el aviso falle.</p>
+
+  <h3>Olvidé la contraseña del panel</h3>
+  <p>Escríbenos y la restablecemos. Por seguridad no queda anotada en ningún lado del sitio.</p>
+
+  <h3>¿Puedo entrar al panel desde el celular?</h3>
+  <p>Sí. El panel funciona en el navegador del teléfono igual que en el computador.</p>
+
+  <h3>¿Cuántas ofertas puedo tener?</h3>
+  <p>Las que quieras. En el inicio se muestran las primeras según el campo <strong>Orden</strong>.</p>
+</section>
+
+<!-- 7 -->
+<section class="seccion">
+  <div class="encab"><span>Taller El Dudu — Manual de uso</span><span>7 · Acceso y soporte</span></div>
+  <h2>7. Datos de acceso y soporte</h2>
+
+  <h3>Acceso al panel</h3>
+  <table>
+    <tr><th>Dato</th><th>Valor</th></tr>
+    <tr><td>Dirección</td><td>tudominio.cl/panel/</td></tr>
+    <tr><td>Usuario</td><td><em>(el que te entregamos por separado)</em></td></tr>
+    <tr><td>Contraseña</td><td><em>(la que te entregamos por separado — cámbiala al recibir el sitio)</em></td></tr>
+  </table>
+
+  <h3>Soporte</h3>
+  <p>Para cambios de textos, fotos de servicios, horarios, problemas con el aviso de WhatsApp,
+  o cualquier duda:</p>
+  <table>
+    <tr><th>Contacto</th><th>Datos</th></tr>
+    <tr><td>Responsable del sitio</td><td>_________________________________</td></tr>
+    <tr><td>Teléfono / WhatsApp</td><td>_________________________________</td></tr>
+    <tr><td>Correo</td><td>_________________________________</td></tr>
+  </table>
+
+  <div class="nota" style="margin-top:24px">
+    Guarda este manual junto con la hoja de usuario y contraseña. Si entra alguien nuevo
+    a administrar el sitio, esto es todo lo que necesita leer.
+  </div>
+</section>
+
+</body>
+</html>
